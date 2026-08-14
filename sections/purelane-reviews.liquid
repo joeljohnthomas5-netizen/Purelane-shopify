@@ -1,0 +1,712 @@
+{% comment %}
+  PURELANE REVIEWS
+  Editable customer review marquee.
+{% endcomment %}
+
+<section
+  id="PurelaneReviews-{{ section.id }}"
+  class="pl-reviews"
+  aria-labelledby="PurelaneReviewsHeading-{{ section.id }}"
+>
+  <div class="pl-reviews__inner">
+
+    <header class="pl-reviews__header">
+
+      {% if section.settings.kicker != blank %}
+        <span class="pl-reviews__kicker">
+          {{ section.settings.kicker }}
+        </span>
+      {% endif %}
+
+      <div class="pl-reviews__topline">
+
+        <h2
+          id="PurelaneReviewsHeading-{{ section.id }}"
+          class="pl-reviews__heading"
+        >
+          {{ section.settings.heading }}
+        </h2>
+
+        <div class="pl-reviews__stats">
+
+          <div class="pl-reviews__stat">
+            <span
+              class="pl-reviews__rating"
+              aria-label="{{ section.settings.rating }} out of 5"
+            >
+              {{ section.settings.rating }}
+            </span>
+
+            <span class="pl-reviews__stars" aria-hidden="true">
+              ★★★★★
+            </span>
+
+            <span class="pl-reviews__review-count">
+              {{ section.settings.review_count }}
+            </span>
+          </div>
+
+          <div class="pl-reviews__stat">
+            {{ section.settings.home_count }}
+          </div>
+
+        </div>
+
+      </div>
+
+    </header>
+
+  </div>
+
+
+  <div
+    class="pl-reviews__rail"
+    role="region"
+    aria-label="Customer reviews"
+  >
+
+    <div class="pl-reviews__track">
+
+      {% for block in section.blocks %}
+
+        <article
+          class="pl-review"
+          {{ block.shopify_attributes }}
+        >
+
+          <div
+            class="pl-review__stars"
+            aria-label="{{ block.settings.rating }} out of 5 stars"
+          >
+            {% for i in (1..5) %}
+              {% if i <= block.settings.rating %}
+                ★
+              {% else %}
+                ☆
+              {% endif %}
+            {% endfor %}
+          </div>
+
+
+          {% if block.settings.title != blank %}
+            <h3 class="pl-review__title">
+              {{ block.settings.title }}
+            </h3>
+          {% endif %}
+
+
+          {% if block.settings.text != blank %}
+            <p class="pl-review__text">
+              {{ block.settings.text }}
+            </p>
+          {% endif %}
+
+
+          <div class="pl-review__author">
+
+            <span
+              class="pl-review__check"
+              aria-hidden="true"
+            >
+              ✓
+            </span>
+
+            {% if block.settings.author != blank %}
+              <strong>
+                {{ block.settings.author }}
+              </strong>
+            {% endif %}
+
+            {% if block.settings.product_name != blank %}
+              <span>
+                · {{ block.settings.product_name }}
+              </span>
+            {% endif %}
+
+          </div>
+
+        </article>
+
+      {% endfor %}
+
+
+      <!-- Duplicate cards for seamless marquee -->
+      {% for block in section.blocks %}
+
+        <article
+          class="pl-review"
+          aria-hidden="true"
+        >
+
+          <div class="pl-review__stars">
+            {% for i in (1..5) %}
+              {% if i <= block.settings.rating %}
+                ★
+              {% else %}
+                ☆
+              {% endif %}
+            {% endfor %}
+          </div>
+
+
+          {% if block.settings.title != blank %}
+            <h3 class="pl-review__title">
+              {{ block.settings.title }}
+            </h3>
+          {% endif %}
+
+
+          {% if block.settings.text != blank %}
+            <p class="pl-review__text">
+              {{ block.settings.text }}
+            </p>
+          {% endif %}
+
+
+          <div class="pl-review__author">
+
+            <span
+              class="pl-review__check"
+              aria-hidden="true"
+            >
+              ✓
+            </span>
+
+            {% if block.settings.author != blank %}
+              <strong>
+                {{ block.settings.author }}
+              </strong>
+            {% endif %}
+
+            {% if block.settings.product_name != blank %}
+              <span>
+                · {{ block.settings.product_name }}
+              </span>
+            {% endif %}
+
+          </div>
+
+        </article>
+
+      {% endfor %}
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<style>
+  #PurelaneReviews-{{ section.id }} {
+    --pl-deep: #241a3d;
+    --pl-paper: #ece6f7;
+    --pl-surface: #faf7fd;
+    --pl-accent: #f0a03c;
+
+    overflow: hidden;
+
+    padding: 64px 0 72px;
+
+    color: var(--pl-paper);
+
+    background:
+      linear-gradient(
+        160deg,
+        #0b8076 0%,
+        #075f5a 36%,
+        #241a3d 100%
+      );
+  }
+
+
+  #PurelaneReviews-{{ section.id }} .pl-reviews__inner {
+    width: min(1180px, calc(100% - 36px));
+
+    margin: 0 auto;
+  }
+
+
+  /* HEADER */
+
+  #PurelaneReviews-{{ section.id }} .pl-reviews__header {
+    margin-bottom: 28px;
+  }
+
+
+  #PurelaneReviews-{{ section.id }} .pl-reviews__kicker {
+    display: block;
+
+    margin-bottom: 13px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: .22em;
+
+    text-transform: uppercase;
+
+    color:
+      rgba(236,230,247,.55);
+  }
+
+
+  #PurelaneReviews-{{ section.id }} .pl-reviews__topline {
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: space-between;
+
+    gap: 24px;
+  }
+
+
+  #PurelaneReviews-{{ section.id }} .pl-reviews__heading {
+    max-width: 680px;
+
+    margin: 0;
+
+    font-family:
+      Arial,
+      Helvetica,
+      sans-serif;
+
+    font-size:
+      clamp(34px, 4.6vw, 54px);
+
+    font-weight: 800;
+
+    line-height: .95;
+
+    letter-spacing: -.03em;
+
+    text-transform: uppercase;
+
+    color: var(--pl-surface);
+  }
+
+
+  #PurelaneReviews-{{ section.id }} .pl-reviews__stats {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 14px 20px;
+  }
+
+
+  #PurelaneReviews-{{ section.id }} .pl-reviews__stat {
+    display: inline-flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+    color:
+      rgba(236,230,247,.68);
+
+    font-size: 11px;
+  }
+
+
+  #PurelaneReviews-{{ section.id }} .pl-reviews__rating {
+    color: var(--pl-surface);
+
+    font-size: 19px;
+
+    font-weight: 800;
+  }
+
+
+  #PurelaneReviews-{{ section.id }} .pl-reviews__stars {
+    color: var(--pl-accent);
+
+    font-size: 12px;
+
+    letter-spacing: .05em;
+  }
+
+
+  #PurelaneReviews-{{ section.id }} .pl-reviews__review-count {
+    color:
+      rgba(236,230,247,.52);
+
+    font-size: 10px;
+  }
+
+
+  /* RAIL */
+
+  #PurelaneReviews-{{ section.id }} .pl-reviews__rail {
+    width: 100%;
+
+    overflow: hidden;
+  }
+
+
+  #PurelaneReviews-{{ section.id }} .pl-reviews__track {
+    display: flex;
+
+    width: max-content;
+
+    gap: 14px;
+
+    animation:
+      purelaneReviewsMarquee 42s linear infinite;
+  }
+
+
+  /* CARD */
+
+  #PurelaneReviews-{{ section.id }} .pl-review {
+    width: min(360px, 82vw);
+
+    flex: 0 0 auto;
+
+    padding: 23px 22px;
+
+    border:
+      1px solid rgba(236,230,247,.14);
+
+    border-radius: 22px;
+
+    background:
+      linear-gradient(
+        158deg,
+        rgba(236,230,247,.10),
+        rgba(0,48,46,.18)
+      );
+
+    box-shadow:
+      0 18px 46px rgba(0,0,0,.23),
+      inset 0 1px 0 rgba(255,255,255,.13);
+
+    backdrop-filter:
+      blur(18px);
+
+    -webkit-backdrop-filter:
+      blur(18px);
+  }
+
+
+  #PurelaneReviews-{{ section.id }} .pl-review__stars {
+    color: var(--pl-accent);
+
+    font-size: 13px;
+
+    letter-spacing: .08em;
+  }
+
+
+  #PurelaneReviews-{{ section.id }} .pl-review__title {
+    margin: 12px 0 0;
+
+    color: var(--pl-surface);
+
+    font-family:
+      Arial,
+      Helvetica,
+      sans-serif;
+
+    font-size: 21px;
+
+    font-weight: 800;
+
+    line-height: 1.05;
+
+    letter-spacing: -.02em;
+  }
+
+
+  #PurelaneReviews-{{ section.id }} .pl-review__text {
+    margin: 12px 0 0;
+
+    color:
+      rgba(236,230,247,.72);
+
+    font-size: 13px;
+
+    line-height: 1.65;
+  }
+
+
+  #PurelaneReviews-{{ section.id }} .pl-review__author {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 6px;
+
+    margin-top: 18px;
+
+    color:
+      rgba(236,230,247,.52);
+
+    font-size: 11px;
+  }
+
+
+  #PurelaneReviews-{{ section.id }} .pl-review__author strong {
+    color: var(--pl-surface);
+  }
+
+
+  #PurelaneReviews-{{ section.id }} .pl-review__check {
+    width: 18px;
+    height: 18px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 50%;
+
+    color: #08211a;
+
+    background:
+      var(--pl-accent);
+
+    font-size: 10px;
+
+    font-weight: 900;
+  }
+
+
+  /* ANIMATION */
+
+  @keyframes purelaneReviewsMarquee {
+
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+    }
+
+  }
+
+
+  #PurelaneReviews-{{ section.id }}:hover
+  .pl-reviews__track {
+    animation-play-state: paused;
+  }
+
+
+  /* TABLET */
+
+  @media screen and (max-width: 900px) {
+
+    #PurelaneReviews-{{ section.id }} .pl-reviews__topline {
+      align-items: flex-start;
+
+      flex-direction: column;
+    }
+
+
+    #PurelaneReviews-{{ section.id }} .pl-reviews__stats {
+      justify-content: flex-start;
+    }
+
+  }
+
+
+  /* MOBILE */
+
+  @media screen and (max-width: 749px) {
+
+    #PurelaneReviews-{{ section.id }} {
+      padding: 55px 0 62px;
+    }
+
+
+    #PurelaneReviews-{{ section.id }} .pl-reviews__inner {
+      width: calc(100% - 24px);
+    }
+
+
+    #PurelaneReviews-{{ section.id }} .pl-review {
+      width: min(330px, 84vw);
+    }
+
+  }
+
+
+  @media (prefers-reduced-motion: reduce) {
+
+    #PurelaneReviews-{{ section.id }} .pl-reviews__track {
+      animation: none;
+    }
+
+  }
+</style>
+
+
+{% schema %}
+{
+  "name": "Purelane reviews",
+  "tag": "section",
+  "class": "section",
+
+  "settings": [
+
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "That's what they said"
+    },
+
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Loved by Purelane homes"
+    },
+
+    {
+      "type": "text",
+      "id": "rating",
+      "label": "Overall rating",
+      "default": "4.8"
+    },
+
+    {
+      "type": "text",
+      "id": "review_count",
+      "label": "Review count",
+      "default": "from 8,000+ reviews"
+    },
+
+    {
+      "type": "text",
+      "id": "home_count",
+      "label": "Home count",
+      "default": "Loved by 12 lakh+ homes"
+    }
+
+  ],
+
+  "blocks": [
+
+    {
+      "type": "review",
+      "name": "Review",
+
+      "settings": [
+
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Works like a charm"
+        },
+
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Review",
+          "default": "Finally an eco option that cleans as well as the chemical detergent I used for years, and it smells better."
+        },
+
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Customer",
+          "default": "Anita"
+        },
+
+        {
+          "type": "text",
+          "id": "product_name",
+          "label": "Product",
+          "default": "Laundry detergent"
+        }
+
+      ]
+    }
+
+  ],
+
+  "presets": [
+
+    {
+      "name": "Purelane reviews",
+
+      "blocks": [
+
+        {
+          "type": "review",
+          "settings": {
+            "title": "Works like a charm",
+            "text": "Finally an eco option that cleans as well as the chemical detergent I used for years, and it smells better.",
+            "author": "Anita",
+            "product_name": "Laundry detergent"
+          }
+        },
+
+        {
+          "type": "review",
+          "settings": {
+            "title": "Best dishwash ever",
+            "text": "Our old dishwash left my help with dry, cracked skin. That stopped completely after we switched.",
+            "author": "Priya",
+            "product_name": "Dishwash gel"
+          }
+        },
+
+        {
+          "type": "review",
+          "settings": {
+            "title": "Great product, great packaging",
+            "text": "Very soft on hands with a lovely fragrance, and it feels good to be using far less plastic.",
+            "author": "Sunita",
+            "product_name": "Liquid handwash"
+          }
+        },
+
+        {
+          "type": "review",
+          "settings": {
+            "title": "Dog friendly",
+            "text": "We switched because chemical floor cleaners were setting off my dog's allergies. No reactions since.",
+            "author": "Rohit S.",
+            "product_name": "Floor cleaner"
+          }
+        },
+
+        {
+          "type": "review",
+          "settings": {
+            "title": "Sparkling taps again",
+            "text": "Hard water had ruined our bathroom fittings. Two sprays and the scale wipes straight off, no scrubbing.",
+            "author": "Verified buyer",
+            "product_name": "Tap cleaner"
+          }
+        }
+
+      ]
+    }
+
+  ]
+}
+{% endschema %}
