@@ -1,0 +1,910 @@
+{% comment %}
+  PURELANE BUNDLES
+  Editable bundle tiers using real Shopify products.
+{% endcomment %}
+
+<section
+  id="PurelaneBundles-{{ section.id }}"
+  class="pl-bundles"
+>
+  <div class="pl-bundles__inner">
+
+    <header class="pl-bundles__header">
+
+      {% if section.settings.kicker != blank %}
+        <span class="pl-bundles__kicker">
+          {{ section.settings.kicker }}
+        </span>
+      {% endif %}
+
+      {% if section.settings.heading != blank %}
+        <h2 class="pl-bundles__heading">
+          {{ section.settings.heading }}
+        </h2>
+      {% endif %}
+
+      <div class="pl-bundles__rule" aria-hidden="true">
+        <i></i>
+
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z"/>
+          <path d="M12 21C12 14.5 8.5 10 4 8.5 4 15 7.5 20 12 21Z"/>
+        </svg>
+
+        <i></i>
+      </div>
+
+      {% if section.settings.description != blank %}
+        <p class="pl-bundles__intro">
+          {{ section.settings.description }}
+        </p>
+      {% endif %}
+
+    </header>
+
+
+    <div class="pl-bundles__grid">
+
+      {% for block in section.blocks %}
+
+        <article
+          class="pl-tier{% if block.settings.featured %} pl-tier--featured{% endif %}"
+          {{ block.shopify_attributes }}
+        >
+
+          {% if block.settings.tag != blank %}
+            <span class="pl-tier__tag">
+              {{ block.settings.tag }}
+            </span>
+          {% endif %}
+
+
+          <div class="pl-tier__products">
+
+            {% assign bundle_products = '' | split: ',' %}
+
+            {% if block.settings.product_1 != blank %}
+              {% assign bundle_products = bundle_products | concat: block.settings.product_1 %}
+            {% endif %}
+
+            {% if block.settings.product_2 != blank %}
+              {% assign bundle_products = bundle_products | concat: block.settings.product_2 %}
+            {% endif %}
+
+            {% if block.settings.product_3 != blank %}
+              {% assign bundle_products = bundle_products | concat: block.settings.product_3 %}
+            {% endif %}
+
+            {% if block.settings.product_4 != blank %}
+              {% assign bundle_products = bundle_products | concat: block.settings.product_4 %}
+            {% endif %}
+
+            {% if block.settings.product_5 != blank %}
+              {% assign bundle_products = bundle_products | concat: block.settings.product_5 %}
+            {% endif %}
+
+
+            {% if block.settings.product_1 != blank %}
+              <div class="pl-tier__product">
+
+                {% if block.settings.product_1.featured_image %}
+                  {{
+                    block.settings.product_1.featured_image
+                    | image_url: width: 350
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: '180,260,350',
+                      sizes: '(max-width: 749px) 25vw, 130px',
+                      alt: block.settings.product_1.featured_image.alt
+                        | default: block.settings.product_1.title
+                  }}
+                {% endif %}
+
+              </div>
+            {% endif %}
+
+
+            {% if block.settings.product_2 != blank %}
+              <div class="pl-tier__product">
+
+                {% if block.settings.product_2.featured_image %}
+                  {{
+                    block.settings.product_2.featured_image
+                    | image_url: width: 350
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: '180,260,350',
+                      sizes: '(max-width: 749px) 25vw, 130px',
+                      alt: block.settings.product_2.featured_image.alt
+                        | default: block.settings.product_2.title
+                  }}
+                {% endif %}
+
+              </div>
+            {% endif %}
+
+
+            {% if block.settings.product_3 != blank %}
+              <div class="pl-tier__product">
+
+                {% if block.settings.product_3.featured_image %}
+                  {{
+                    block.settings.product_3.featured_image
+                    | image_url: width: 350
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: '180,260,350',
+                      sizes: '(max-width: 749px) 25vw, 130px',
+                      alt: block.settings.product_3.featured_image.alt
+                        | default: block.settings.product_3.title
+                  }}
+                {% endif %}
+
+              </div>
+            {% endif %}
+
+
+            {% if block.settings.product_4 != blank %}
+              <div class="pl-tier__product">
+
+                {% if block.settings.product_4.featured_image %}
+                  {{
+                    block.settings.product_4.featured_image
+                    | image_url: width: 350
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: '180,260,350',
+                      sizes: '(max-width: 749px) 25vw, 130px',
+                      alt: block.settings.product_4.featured_image.alt
+                        | default: block.settings.product_4.title
+                  }}
+                {% endif %}
+
+              </div>
+            {% endif %}
+
+
+            {% if block.settings.product_5 != blank %}
+              <div class="pl-tier__product">
+
+                {% if block.settings.product_5.featured_image %}
+                  {{
+                    block.settings.product_5.featured_image
+                    | image_url: width: 350
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: '180,260,350',
+                      sizes: '(max-width: 749px) 25vw, 130px',
+                      alt: block.settings.product_5.featured_image.alt
+                        | default: block.settings.product_5.title
+                  }}
+                {% endif %}
+
+              </div>
+            {% endif %}
+
+          </div>
+
+
+          <div class="pl-tier__count">
+            {{ block.settings.product_count }}
+            <small>Products</small>
+          </div>
+
+
+          <div class="pl-tier__price">
+            {{ block.settings.price }}
+
+            {% if block.settings.compare_price != blank %}
+              <s>{{ block.settings.compare_price }}</s>
+            {% endif %}
+          </div>
+
+
+          {% if block.settings.subtext != blank %}
+            <p class="pl-tier__subtext">
+              {{ block.settings.subtext }}
+            </p>
+          {% endif %}
+
+
+          <ul class="pl-tier__features">
+
+            {% if block.settings.feature_1 != blank %}
+              <li>
+                <span aria-hidden="true">✓</span>
+                {{ block.settings.feature_1 }}
+              </li>
+            {% endif %}
+
+            {% if block.settings.feature_2 != blank %}
+              <li>
+                <span aria-hidden="true">✓</span>
+                {{ block.settings.feature_2 }}
+              </li>
+            {% endif %}
+
+            {% if block.settings.feature_3 != blank %}
+              <li>
+                <span aria-hidden="true">✓</span>
+                {{ block.settings.feature_3 }}
+              </li>
+            {% endif %}
+
+          </ul>
+
+
+          {% if block.settings.button_label != blank %}
+
+            <a
+              href="{{ block.settings.button_link }}"
+              class="pl-tier__button{% if block.settings.featured %} pl-tier__button--primary{% endif %}"
+            >
+              {{ block.settings.button_label }}
+            </a>
+
+          {% endif %}
+
+        </article>
+
+      {% endfor %}
+
+    </div>
+
+  </div>
+</section>
+
+
+<style>
+  #PurelaneBundles-{{ section.id }} {
+    --pl-deep: #241a3d;
+    --pl-paper: #ece6f7;
+    --pl-surface: #faf7fd;
+    --pl-accent: #f0a03c;
+
+    padding: 76px 0 82px;
+
+    color: var(--pl-deep);
+
+    background:
+      linear-gradient(
+        180deg,
+        #ece6f7 0%,
+        #f5f0fa 52%,
+        #ece6f7 100%
+      );
+  }
+
+
+  #PurelaneBundles-{{ section.id }} .pl-bundles__inner {
+    width: min(1180px, calc(100% - 36px));
+
+    margin: 0 auto;
+  }
+
+
+  /* HEADER */
+
+  #PurelaneBundles-{{ section.id }} .pl-bundles__header {
+    max-width: 720px;
+
+    margin: 0 auto 34px;
+
+    text-align: center;
+  }
+
+
+  #PurelaneBundles-{{ section.id }} .pl-bundles__kicker {
+    display: block;
+
+    margin-bottom: 12px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: .22em;
+
+    text-transform: uppercase;
+
+    color: rgba(36,26,61,.52);
+  }
+
+
+  #PurelaneBundles-{{ section.id }} .pl-bundles__heading {
+    margin: 0;
+
+    font-family:
+      Arial,
+      Helvetica,
+      sans-serif;
+
+    font-size:
+      clamp(34px, 4.6vw, 54px);
+
+    font-weight: 800;
+
+    line-height: .95;
+
+    letter-spacing: -.03em;
+
+    text-transform: uppercase;
+
+    color: var(--pl-deep);
+  }
+
+
+  #PurelaneBundles-{{ section.id }} .pl-bundles__rule {
+    width: min(270px, 80%);
+
+    margin: 18px auto 0;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+  }
+
+
+  #PurelaneBundles-{{ section.id }} .pl-bundles__rule i {
+    height: 1px;
+
+    flex: 1;
+
+    background:
+      linear-gradient(
+        90deg,
+        rgba(75,58,143,.35),
+        transparent
+      );
+  }
+
+
+  #PurelaneBundles-{{ section.id }} .pl-bundles__rule svg {
+    width: 16px;
+    height: 16px;
+
+    flex: 0 0 auto;
+
+    color: #c9761d;
+  }
+
+
+  #PurelaneBundles-{{ section.id }} .pl-bundles__intro {
+    max-width: 55ch;
+
+    margin: 14px auto 0;
+
+    font-size: 15px;
+
+    line-height: 1.65;
+
+    color:
+      rgba(36,26,61,.6);
+  }
+
+
+  /* GRID */
+
+  #PurelaneBundles-{{ section.id }} .pl-bundles__grid {
+    display: grid;
+
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+
+    gap: 16px;
+  }
+
+
+  /* TIER */
+
+  #PurelaneBundles-{{ section.id }} .pl-tier {
+    position: relative;
+
+    overflow: hidden;
+
+    padding: 24px;
+
+    border:
+      1px solid rgba(75,58,143,.13);
+
+    border-radius: 26px;
+
+    background:
+      rgba(255,255,255,.48);
+
+    box-shadow:
+      0 18px 48px rgba(36,26,61,.10),
+      inset 0 1px 0 rgba(255,255,255,.80);
+  }
+
+
+  #PurelaneBundles-{{ section.id }} .pl-tier--featured {
+    border-color:
+      rgba(75,58,143,.35);
+
+    box-shadow:
+      0 26px 60px rgba(75,58,143,.17),
+      inset 0 1px 0 rgba(255,255,255,.9);
+
+    transform:
+      translateY(-7px);
+  }
+
+
+  #PurelaneBundles-{{ section.id }} .pl-tier__tag {
+    position: absolute;
+
+    top: 16px;
+    right: 16px;
+
+    padding: 7px 10px;
+
+    border-radius: 999px;
+
+    color: #4a6218;
+
+    background:
+      rgba(240,160,60,.9);
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: .1em;
+
+    line-height: 1;
+
+    text-transform: uppercase;
+  }
+
+
+  /* PRODUCTS */
+
+  #PurelaneBundles-{{ section.id }} .pl-tier__products {
+    min-height: 180px;
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: center;
+
+    gap: 0;
+
+    margin-bottom: 18px;
+  }
+
+
+  #PurelaneBundles-{{ section.id }} .pl-tier__product {
+    width: 20%;
+    min-width: 56px;
+
+    margin-left: -8px;
+  }
+
+
+  #PurelaneBundles-{{ section.id }} .pl-tier__product:first-child {
+    margin-left: 0;
+  }
+
+
+  #PurelaneBundles-{{ section.id }} .pl-tier__product img {
+    display: block;
+
+    width: 100%;
+    height: 165px;
+
+    object-fit: contain;
+
+    filter:
+      drop-shadow(
+        0 13px 16px rgba(36,26,61,.14)
+      );
+  }
+
+
+  /* COUNT */
+
+  #PurelaneBundles-{{ section.id }} .pl-tier__count {
+    font-size: 32px;
+
+    font-weight: 800;
+
+    line-height: 1;
+
+    color: var(--pl-deep);
+  }
+
+
+  #PurelaneBundles-{{ section.id }} .pl-tier__count small {
+    display: inline-block;
+
+    margin-left: 5px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: .08em;
+
+    text-transform: uppercase;
+
+    color:
+      rgba(36,26,61,.5);
+  }
+
+
+  /* PRICE */
+
+  #PurelaneBundles-{{ section.id }} .pl-tier__price {
+    margin-top: 9px;
+
+    font-size: 27px;
+
+    font-weight: 800;
+  }
+
+
+  #PurelaneBundles-{{ section.id }} .pl-tier__price s {
+    margin-left: 6px;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    color:
+      rgba(36,26,61,.4);
+  }
+
+
+  #PurelaneBundles-{{ section.id }} .pl-tier__subtext {
+    margin: 6px 0 0;
+
+    font-size: 12px;
+
+    color:
+      rgba(36,26,61,.54);
+  }
+
+
+  /* FEATURES */
+
+  #PurelaneBundles-{{ section.id }} .pl-tier__features {
+    list-style: none;
+
+    margin: 18px 0 0;
+
+    padding: 0;
+  }
+
+
+  #PurelaneBundles-{{ section.id }} .pl-tier__features li {
+    display: flex;
+
+    gap: 8px;
+
+    margin-top: 8px;
+
+    color:
+      rgba(36,26,61,.68);
+
+    font-size: 12px;
+
+    line-height: 1.4;
+  }
+
+
+  #PurelaneBundles-{{ section.id }} .pl-tier__features li span {
+    color: #c9761d;
+
+    font-weight: 900;
+  }
+
+
+  /* BUTTON */
+
+  #PurelaneBundles-{{ section.id }} .pl-tier__button {
+    width: 100%;
+
+    min-height: 42px;
+
+    margin-top: 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border:
+      1px solid rgba(75,58,143,.18);
+
+    border-radius: 999px;
+
+    color: var(--pl-deep);
+
+    background:
+      rgba(255,255,255,.5);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: .12em;
+
+    text-transform: uppercase;
+
+    text-decoration: none;
+  }
+
+
+  #PurelaneBundles-{{ section.id }} .pl-tier__button--primary {
+    color: #08211a;
+
+    border-color: transparent;
+
+    background:
+      linear-gradient(
+        135deg,
+        #c9761d,
+        #5d8d1c
+      );
+  }
+
+
+  /* TABLET */
+
+  @media screen and (max-width: 989px) {
+
+    #PurelaneBundles-{{ section.id }} .pl-bundles__grid {
+      grid-template-columns: 1fr;
+
+      max-width: 650px;
+
+      margin: 0 auto;
+    }
+
+
+    #PurelaneBundles-{{ section.id }} .pl-tier--featured {
+      transform: none;
+    }
+
+  }
+
+
+  /* MOBILE */
+
+  @media screen and (max-width: 749px) {
+
+    #PurelaneBundles-{{ section.id }} {
+      padding: 60px 0 68px;
+    }
+
+
+    #PurelaneBundles-{{ section.id }} .pl-bundles__inner {
+      width: calc(100% - 24px);
+    }
+
+
+    #PurelaneBundles-{{ section.id }} .pl-tier {
+      padding: 20px;
+    }
+
+  }
+
+
+  @media (prefers-reduced-motion: reduce) {
+
+    #PurelaneBundles-{{ section.id }} .pl-tier--featured {
+      transform: none;
+    }
+
+  }
+</style>
+
+
+{% schema %}
+{
+  "name": "Purelane bundles",
+  "tag": "section",
+  "class": "section",
+
+  "settings": [
+
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Build your bundle"
+    },
+
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "One box. Every room."
+    },
+
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Choose the size that fits your home and save more than buying each product separately."
+    }
+
+  ],
+
+  "blocks": [
+
+    {
+      "type": "tier",
+      "name": "Bundle tier",
+
+      "settings": [
+
+        {
+          "type": "checkbox",
+          "id": "featured",
+          "label": "Featured tier",
+          "default": false
+        },
+
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Tag",
+          "default": "Most popular"
+        },
+
+        {
+          "type": "product",
+          "id": "product_1",
+          "label": "Product 1"
+        },
+
+        {
+          "type": "product",
+          "id": "product_2",
+          "label": "Product 2"
+        },
+
+        {
+          "type": "product",
+          "id": "product_3",
+          "label": "Product 3"
+        },
+
+        {
+          "type": "product",
+          "id": "product_4",
+          "label": "Product 4"
+        },
+
+        {
+          "type": "product",
+          "id": "product_5",
+          "label": "Product 5"
+        },
+
+        {
+          "type": "text",
+          "id": "product_count",
+          "label": "Product count",
+          "default": "3"
+        },
+
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price",
+          "default": "₹499"
+        },
+
+        {
+          "type": "text",
+          "id": "compare_price",
+          "label": "Compare price",
+          "default": "₹897"
+        },
+
+        {
+          "type": "text",
+          "id": "subtext",
+          "label": "Subtext",
+          "default": "Flat ₹166 per product"
+        },
+
+        {
+          "type": "text",
+          "id": "feature_1",
+          "label": "Feature 1",
+          "default": "Pick any three products"
+        },
+
+        {
+          "type": "text",
+          "id": "feature_2",
+          "label": "Feature 2",
+          "default": "Covers kitchen and laundry"
+        },
+
+        {
+          "type": "text",
+          "id": "feature_3",
+          "label": "Feature 3",
+          "default": "Free shipping across India"
+        },
+
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Build this box"
+        },
+
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        }
+
+      ]
+    }
+
+  ],
+
+  "presets": [
+
+    {
+      "name": "Purelane bundles",
+
+      "blocks": [
+
+        {
+          "type": "tier",
+          "settings": {
+            "tag": "2 products",
+            "product_count": "2",
+            "price": "₹349",
+            "compare_price": "₹598",
+            "subtext": "Flat ₹174 per product"
+          }
+        },
+
+        {
+          "type": "tier",
+          "settings": {
+            "featured": true,
+            "tag": "Most popular",
+            "product_count": "3",
+            "price": "₹499",
+            "compare_price": "₹897",
+            "subtext": "Flat ₹166 per product"
+          }
+        },
+
+        {
+          "type": "tier",
+          "settings": {
+            "tag": "Whole home",
+            "product_count": "5",
+            "price": "₹799",
+            "compare_price": "₹1,495",
+            "subtext": "Best value for the home"
+          }
+        }
+
+      ]
+    }
+
+  ]
+}
+{% endschema %}
