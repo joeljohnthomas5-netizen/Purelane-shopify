@@ -1,0 +1,1577 @@
+{% comment %}
+  PURELANE HERO
+  Based on the supplied Purelane homepage prototype.
+{% endcomment %}
+
+<section
+  id="PurelaneHero-{{ section.id }}"
+  class="pl-hero"
+>
+  <div class="pl-hero__inner">
+
+    <!-- Promise badges -->
+    <aside class="pl-hero__badges" aria-label="Product promises">
+
+      {% for block in section.blocks %}
+        {% if block.type == 'badge' %}
+
+          <div class="pl-hero__badge" {{ block.shopify_attributes }}>
+
+            <span class="pl-hero__badge-icon" aria-hidden="true">
+
+              {% case block.settings.icon %}
+
+                {% when 'leaf' %}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z"/>
+                    <path d="M12 21C12 14.5 8.5 10 4 8.5 4 15 7.5 20 12 21Z"/>
+                  </svg>
+
+                {% when 'shield' %}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3 4.5 6v6.2c0 4.3 3.1 7.6 7.5 8.8 4.4-1.2 7.5-4.5 7.5-8.8V6L12 3Z"/>
+                    <path d="m9 12 2.2 2.2L15.4 10"/>
+                  </svg>
+
+                {% when 'chemical' %}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="8.4"/>
+                    <path d="M6.4 17.6 17.6 6.4"/>
+                  </svg>
+
+              {% endcase %}
+
+            </span>
+
+            <span>{{ block.settings.text }}</span>
+
+          </div>
+
+        {% endif %}
+      {% endfor %}
+
+    </aside>
+
+
+    <!-- Main content -->
+    <div class="pl-hero__copy">
+
+      {% if section.settings.eyebrow != blank %}
+        <p class="pl-hero__eyebrow">
+          {{ section.settings.eyebrow }}
+        </p>
+      {% endif %}
+
+      <h1 class="pl-hero__title">
+        {{ section.settings.heading_line_1 }}<br>
+        {{ section.settings.heading_line_2 }}<br>
+        <span>{{ section.settings.heading_highlight }}</span>
+      </h1>
+
+      <div class="pl-hero__rule" aria-hidden="true">
+        <i></i>
+
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z"/>
+          <path d="M12 21C12 14.5 8.5 10 4 8.5 4 15 7.5 20 12 21Z"/>
+        </svg>
+
+        <i></i>
+      </div>
+
+      <p class="pl-hero__description">
+        {{ section.settings.description }}
+      </p>
+
+      <div class="pl-hero__actions">
+
+        {% if section.settings.primary_label != blank %}
+          <a
+            href="{{ section.settings.primary_link }}"
+            class="pl-button pl-button--primary"
+          >
+            {{ section.settings.primary_label }}
+
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+              aria-hidden="true">
+              <path d="M5 12h13"/>
+              <path d="m13 6 6 6"/>
+            </svg>
+          </a>
+        {% endif %}
+
+
+        {% if section.settings.secondary_label != blank %}
+          <a
+            href="{{ section.settings.secondary_link }}"
+            class="pl-button pl-button--ghost"
+          >
+            {{ section.settings.secondary_label }}
+          </a>
+        {% endif %}
+
+      </div>
+
+
+      <!-- Mobile promise badges -->
+      <div class="pl-hero__mobile-badges">
+
+        {% for block in section.blocks %}
+          {% if block.type == 'badge' %}
+
+            <div class="pl-hero__mobile-badge" {{ block.shopify_attributes }}>
+
+              <span class="pl-hero__badge-icon" aria-hidden="true">
+
+                {% case block.settings.icon %}
+
+                  {% when 'leaf' %}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z"/>
+                      <path d="M12 21C12 14.5 8.5 10 4 8.5 4 15 7.5 20 12 21Z"/>
+                    </svg>
+
+                  {% when 'shield' %}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3 4.5 6v6.2c0 4.3 3.1 7.6 7.5 8.8 4.4-1.2 7.5-4.5 7.5-8.8V6L12 3Z"/>
+                      <path d="m9 12 2.2 2.2L15.4 10"/>
+                    </svg>
+
+                  {% when 'chemical' %}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="8.4"/>
+                      <path d="M6.4 17.6 17.6 6.4"/>
+                    </svg>
+
+                {% endcase %}
+
+              </span>
+
+              <span>{{ block.settings.mobile_text }}</span>
+
+            </div>
+
+          {% endif %}
+        {% endfor %}
+
+      </div>
+
+    </div>
+
+
+    <!-- Hero products -->
+    <div class="pl-hero__products">
+
+      <div class="pl-stage">
+
+        <!-- Offer 1 -->
+        <article class="pl-slide is-active" data-slide="1">
+
+          {% assign product_1 = section.settings.product_1 %}
+
+          {% if product_1 != blank and product_1.featured_image %}
+
+            <div class="pl-product-image">
+
+              {{
+                product_1.featured_image
+                | image_url: width: 900
+                | image_tag:
+                  loading: 'eager',
+                  widths: '400,600,800,900',
+                  sizes: '(max-width: 900px) 85vw, 45vw',
+                  alt: product_1.featured_image.alt | default: product_1.title
+              }}
+
+            </div>
+
+          {% else %}
+
+            <div class="pl-product-placeholder">
+              <span>Select a product</span>
+            </div>
+
+          {% endif %}
+
+
+          <div class="pl-price-card">
+
+            <span class="pl-price-card__label">
+              {{ section.settings.offer_1_label }}
+            </span>
+
+            <div class="pl-price-card__prices">
+              <strong>{{ section.settings.offer_1_price }}</strong>
+
+              {% if section.settings.offer_1_compare != blank %}
+                <s>{{ section.settings.offer_1_compare }}</s>
+              {% endif %}
+            </div>
+
+            <span class="pl-price-card__saving">
+              {{ section.settings.offer_1_saving }}
+            </span>
+
+          </div>
+
+        </article>
+
+
+        <!-- Offer 2 -->
+        <article class="pl-slide" data-slide="2">
+
+          {% assign product_2a = section.settings.product_2a %}
+          {% assign product_2b = section.settings.product_2b %}
+
+          <div class="pl-product-pair">
+
+            {% if product_2a != blank and product_2a.featured_image %}
+
+              <div class="pl-product-image pl-product-image--small">
+
+                {{
+                  product_2a.featured_image
+                  | image_url: width: 700
+                  | image_tag:
+                    loading: 'lazy',
+                    widths: '350,500,700',
+                    sizes: '35vw',
+                    alt: product_2a.featured_image.alt | default: product_2a.title
+                }}
+
+              </div>
+
+            {% endif %}
+
+
+            {% if product_2b != blank and product_2b.featured_image %}
+
+              <div class="pl-product-image">
+
+                {{
+                  product_2b.featured_image
+                  | image_url: width: 850
+                  | image_tag:
+                    loading: 'lazy',
+                    widths: '400,600,850',
+                    sizes: '40vw',
+                    alt: product_2b.featured_image.alt | default: product_2b.title
+                }}
+
+              </div>
+
+            {% endif %}
+
+          </div>
+
+
+          <div class="pl-price-card">
+
+            <span class="pl-price-card__label">
+              {{ section.settings.offer_2_label }}
+            </span>
+
+            <div class="pl-price-card__prices">
+              <strong>{{ section.settings.offer_2_price }}</strong>
+
+              {% if section.settings.offer_2_compare != blank %}
+                <s>{{ section.settings.offer_2_compare }}</s>
+              {% endif %}
+            </div>
+
+            <span class="pl-price-card__saving">
+              {{ section.settings.offer_2_saving }}
+            </span>
+
+          </div>
+
+        </article>
+
+
+        <!-- Offer 3 -->
+        <article class="pl-slide" data-slide="3">
+
+          {% assign product_3a = section.settings.product_3a %}
+          {% assign product_3b = section.settings.product_3b %}
+          {% assign product_3c = section.settings.product_3c %}
+
+          <div class="pl-product-trio">
+
+            {% if product_3a != blank and product_3a.featured_image %}
+
+              <div class="pl-product-image pl-product-image--small">
+
+                {{
+                  product_3a.featured_image
+                  | image_url: width: 600
+                  | image_tag:
+                    loading: 'lazy',
+                    widths: '300,450,600',
+                    sizes: '28vw',
+                    alt: product_3a.featured_image.alt | default: product_3a.title
+                }}
+
+              </div>
+
+            {% endif %}
+
+
+            {% if product_3b != blank and product_3b.featured_image %}
+
+              <div class="pl-product-image pl-product-image--medium">
+
+                {{
+                  product_3b.featured_image
+                  | image_url: width: 700
+                  | image_tag:
+                    loading: 'lazy',
+                    widths: '350,500,700',
+                    sizes: '32vw',
+                    alt: product_3b.featured_image.alt | default: product_3b.title
+                }}
+
+              </div>
+
+            {% endif %}
+
+
+            {% if product_3c != blank and product_3c.featured_image %}
+
+              <div class="pl-product-image pl-product-image--small">
+
+                {{
+                  product_3c.featured_image
+                  | image_url: width: 600
+                  | image_tag:
+                    loading: 'lazy',
+                    widths: '300,450,600',
+                    sizes: '28vw',
+                    alt: product_3c.featured_image.alt | default: product_3c.title
+                }}
+
+              </div>
+
+            {% endif %}
+
+          </div>
+
+
+          <div class="pl-price-card">
+
+            <span class="pl-price-card__label">
+              {{ section.settings.offer_3_label }}
+            </span>
+
+            <div class="pl-price-card__prices">
+              <strong>{{ section.settings.offer_3_price }}</strong>
+
+              {% if section.settings.offer_3_compare != blank %}
+                <s>{{ section.settings.offer_3_compare }}</s>
+              {% endif %}
+            </div>
+
+            <span class="pl-price-card__saving">
+              {{ section.settings.offer_3_saving }}
+            </span>
+
+          </div>
+
+        </article>
+
+      </div>
+
+
+      <!-- Offer controls -->
+      <div class="pl-hero__dots" aria-label="Hero product offers">
+
+        <button
+          type="button"
+          class="pl-dot is-active"
+          data-target="1"
+          aria-label="Show single bottle offer"
+          aria-pressed="true"
+        ></button>
+
+        <button
+          type="button"
+          class="pl-dot"
+          data-target="2"
+          aria-label="Show two product offer"
+          aria-pressed="false"
+        ></button>
+
+        <button
+          type="button"
+          class="pl-dot"
+          data-target="3"
+          aria-label="Show three product offer"
+          aria-pressed="false"
+        ></button>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<style>
+  #PurelaneHero-{{ section.id }} {
+    --pl-ink: #17102b;
+    --pl-deep: #241a3d;
+    --pl-brand: #4b3a8f;
+    --pl-paper: #ece6f7;
+    --pl-surface: #faf7fd;
+    --pl-accent: #f0a03c;
+
+    position: relative;
+    overflow: hidden;
+    min-height: 760px;
+
+    color: var(--pl-paper);
+
+    background:
+      radial-gradient(
+        circle at 78% 12%,
+        rgba(75,58,143,.52),
+        transparent 30%
+      ),
+      radial-gradient(
+        circle at 18% 46%,
+        rgba(0,112,105,.48),
+        transparent 36%
+      ),
+      linear-gradient(
+        145deg,
+        #067c71 0%,
+        #075f59 38%,
+        #241a3d 100%
+      );
+  }
+
+
+  #PurelaneHero-{{ section.id }}::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+      linear-gradient(
+        100deg,
+        rgba(1,45,42,.70),
+        rgba(1,45,42,.22) 54%,
+        transparent 78%
+      );
+
+    pointer-events: none;
+  }
+
+
+  #PurelaneHero-{{ section.id }} .pl-hero__inner {
+    position: relative;
+    z-index: 2;
+
+    width: min(1180px, calc(100% - 36px));
+    min-height: 760px;
+
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns:
+      100px
+      minmax(300px, 1fr)
+      minmax(380px, 1.1fr);
+
+    gap: 28px;
+    align-items: end;
+
+    padding: 150px 0 38px;
+  }
+
+
+  /* BADGES */
+
+  #PurelaneHero-{{ section.id }} .pl-hero__badges {
+    align-self: center;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 10px;
+
+    border: 1px solid rgba(236,230,247,.18);
+    border-radius: 20px;
+
+    background: rgba(17,18,39,.18);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+
+  #PurelaneHero-{{ section.id }} .pl-hero__badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 13px 5px;
+
+    text-align: center;
+
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1.35;
+
+    letter-spacing: .1em;
+    text-transform: uppercase;
+
+    color: rgba(236,230,247,.82);
+  }
+
+
+  #PurelaneHero-{{ section.id }} .pl-hero__badge + .pl-hero__badge {
+    border-top: 1px solid rgba(236,230,247,.14);
+  }
+
+
+  #PurelaneHero-{{ section.id }} .pl-hero__badge-icon {
+    width: 38px;
+    height: 38px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    color: var(--pl-accent);
+
+    background: rgba(236,230,247,.08);
+    border: 1px solid rgba(236,230,247,.18);
+  }
+
+
+  #PurelaneHero-{{ section.id }} .pl-hero__badge-icon svg {
+    width: 19px;
+    height: 19px;
+  }
+
+
+  /* COPY */
+
+  #PurelaneHero-{{ section.id }} .pl-hero__copy {
+    align-self: end;
+
+    max-width: 560px;
+
+    padding-bottom: 24px;
+  }
+
+
+  #PurelaneHero-{{ section.id }} .pl-hero__eyebrow {
+    margin: 0 0 14px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: .22em;
+    text-transform: uppercase;
+
+    color: rgba(236,230,247,.56);
+  }
+
+
+  #PurelaneHero-{{ section.id }} .pl-hero__title {
+    margin: 0 0 20px;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: clamp(56px, 8vw, 108px);
+
+    font-weight: 800;
+
+    line-height: .86;
+    letter-spacing: -.045em;
+
+    text-transform: uppercase;
+
+    color: var(--pl-surface);
+
+    text-shadow:
+      0 8px 35px rgba(0,0,0,.28);
+  }
+
+
+  #PurelaneHero-{{ section.id }} .pl-hero__title span {
+    color: var(--pl-accent);
+  }
+
+
+  #PurelaneHero-{{ section.id }} .pl-hero__rule {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    max-width: 280px;
+
+    margin-bottom: 20px;
+  }
+
+
+  #PurelaneHero-{{ section.id }} .pl-hero__rule i {
+    height: 1px;
+    flex: 1;
+
+    background:
+      linear-gradient(
+        90deg,
+        rgba(236,230,247,.45),
+        transparent
+      );
+  }
+
+
+  #PurelaneHero-{{ section.id }} .pl-hero__rule svg {
+    width: 16px;
+    height: 16px;
+
+    color: var(--pl-accent);
+  }
+
+
+  #PurelaneHero-{{ section.id }} .pl-hero__description {
+    max-width: 44ch;
+
+    margin: 0;
+
+    color: rgba(236,230,247,.75);
+
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+
+  /* BUTTONS */
+
+  #PurelaneHero-{{ section.id }} .pl-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 11px;
+
+    margin-top: 28px;
+  }
+
+
+  #PurelaneHero-{{ section.id }} .pl-button {
+    min-height: 46px;
+
+    padding: 0 22px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    border-radius: 999px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: .13em;
+    text-transform: uppercase;
+
+    text-decoration: none;
+
+    transition:
+      transform .25s ease,
+      box-shadow .25s ease;
+  }
+
+
+  #PurelaneHero-{{ section.id }} .pl-button svg {
+    width: 15px;
+    height: 15px;
+  }
+
+
+  #PurelaneHero-{{ section.id }} .pl-button:hover {
+    transform: translateY(-2px);
+  }
+
+
+  #PurelaneHero-{{ section.id }} .pl-button--primary {
+    color: #08211a;
+
+    background:
+      linear-gradient(
+        135deg,
+        #c9761d,
+        #5d8d1c
+      );
+
+    box-shadow:
+      0 12px 30px rgba(201,118,29,.30);
+  }
+
+
+  #PurelaneHero-{{ section.id }} .pl-button--ghost {
+    color: var(--pl-surface);
+
+    border:
+      1px solid rgba(236,230,247,.30);
+
+    background:
+      rgba(236,230,247,.10);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+
+  /* PRODUCTS */
+
+  #PurelaneHero-{{ section.id }} .pl-hero__products {
+    position: relative;
+
+    min-width: 0;
+
+    align-self: stretch;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+
+  #PurelaneHero-{{ section.id }} .pl-stage {
+    position: relative;
+
+    min-height: 520px;
+  }
+
+
+  #PurelaneHero-{{ section.id }} .pl-slide {
+    position: absolute;
+    inset: 0;
+
+    display: none;
+
+    align-items: flex-end;
+    justify-content: center;
+
+    padding-bottom: 12px;
+  }
+
+
+  #PurelaneHero-{{ section.id }} .pl-slide.is-active {
+    display: flex;
+
+    animation:
+      purelaneHeroFade .45s ease;
+  }
+
+
+  @keyframes purelaneHeroFade {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+
+  #PurelaneHero-{{ section.id }} .pl-product-image {
+    position: relative;
+
+    width: min(310px, 48%);
+
+    align-self: flex-end;
+
+    filter:
+      drop-shadow(
+        0 28px 38px rgba(0,0,0,.45)
+      );
+  }
+
+
+  #PurelaneHero-{{ section.id }} .pl-product-image img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    object-fit: contain;
+  }
+
+
+  #PurelaneHero-{{ section.id }} .pl-product-placeholder {
+    width: 300px;
+    height: 420px;
+
+    display: grid;
+    place-items: center;
+
+    border:
+      1px dashed rgba(236,230,247,.28);
+
+    border-radius: 26px;
+
+    color: rgba(236,230,247,.55);
+
+    background:
+      rgba(236,230,247,.05);
+
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+
+  #PurelaneHero-{{ section.id }} .pl-product-pair,
+  #PurelaneHero-{{ section.id }} .pl-product-trio {
+    width: 100%;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    gap: 0;
+  }
+
+
+  #PurelaneHero-{{ section.id }} .pl-product-pair
+  .pl-product-image:first-child {
+    margin-right: -8%;
+
+    z-index: 1;
+  }
+
+
+  #PurelaneHero-{{ section.id }} .pl-product-pair
+  .pl-product-image:last-child {
+    z-index: 2;
+  }
+
+
+  #PurelaneHero-{{ section.id }}
+  .pl-product-trio
+  .pl-product-image:first-child,
+
+  #PurelaneHero-{{ section.id }}
+  .pl-product-trio
+  .pl-product-image:last-child {
+    width: min(230px, 34%);
+  }
+
+
+  #PurelaneHero-{{ section.id }}
+  .pl-product-trio
+  .pl-product-image:nth-child(2) {
+    width: min(290px, 42%);
+    z-index: 2;
+  }
+
+
+  /* PRICE CARD */
+
+  #PurelaneHero-{{ section.id }} .pl-price-card {
+    position: absolute;
+
+    left: 0;
+    bottom: 24px;
+
+    z-index: 5;
+
+    min-width: 170px;
+
+    padding: 13px 15px;
+
+    border:
+      1px solid rgba(236,230,247,.15);
+
+    border-radius: 16px;
+
+    background:
+      rgba(36,26,61,.45);
+
+    box-shadow:
+      0 18px 45px rgba(0,0,0,.25);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+
+  #PurelaneHero-{{ section.id }} .pl-price-card__label,
+  #PurelaneHero-{{ section.id }} .pl-price-card__saving {
+    display: block;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+
+  #PurelaneHero-{{ section.id }} .pl-price-card__label {
+    color: rgba(236,230,247,.65);
+
+    margin-bottom: 3px;
+  }
+
+
+  #PurelaneHero-{{ section.id }} .pl-price-card__prices {
+    display: flex;
+    align-items: baseline;
+
+    gap: 8px;
+  }
+
+
+  #PurelaneHero-{{ section.id }} .pl-price-card__prices strong {
+    font-size: 24px;
+    color: var(--pl-surface);
+  }
+
+
+  #PurelaneHero-{{ section.id }} .pl-price-card__prices s {
+    font-size: 13px;
+    color: rgba(236,230,247,.48);
+  }
+
+
+  #PurelaneHero-{{ section.id }} .pl-price-card__saving {
+    color: var(--pl-accent);
+  }
+
+
+  /* DOTS */
+
+  #PurelaneHero-{{ section.id }} .pl-hero__dots {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 9px;
+
+    padding-top: 4px;
+  }
+
+
+  #PurelaneHero-{{ section.id }} .pl-dot {
+    width: 9px;
+    height: 9px;
+
+    padding: 0;
+
+    border: 0;
+
+    border-radius: 999px;
+
+    background:
+      rgba(236,230,247,.28);
+
+    cursor: pointer;
+
+    transition:
+      width .25s ease,
+      background .25s ease;
+  }
+
+
+  #PurelaneHero-{{ section.id }} .pl-dot.is-active {
+    width: 26px;
+
+    background:
+      var(--pl-accent);
+  }
+
+
+  /* MOBILE BADGES */
+
+  #PurelaneHero-{{ section.id }} .pl-hero__mobile-badges {
+    display: none;
+  }
+
+
+  /* TABLET / MOBILE */
+
+  @media screen and (max-width: 900px) {
+
+    #PurelaneHero-{{ section.id }} {
+      min-height: auto;
+    }
+
+
+    #PurelaneHero-{{ section.id }} .pl-hero__inner {
+      min-height: auto;
+
+      grid-template-columns: 1fr;
+
+      gap: 18px;
+
+      padding: 120px 0 35px;
+    }
+
+
+    #PurelaneHero-{{ section.id }} .pl-hero__badges {
+      display: none;
+    }
+
+
+    #PurelaneHero-{{ section.id }} .pl-hero__copy {
+      max-width: none;
+
+      padding-bottom: 0;
+    }
+
+
+    #PurelaneHero-{{ section.id }} .pl-hero__title {
+      font-size: clamp(52px, 13vw, 88px);
+    }
+
+
+    #PurelaneHero-{{ section.id }} .pl-hero__description {
+      max-width: 50ch;
+
+      font-size: 15px;
+    }
+
+
+    #PurelaneHero-{{ section.id }} .pl-hero__mobile-badges {
+      display: grid;
+
+      grid-template-columns: repeat(3, 1fr);
+
+      gap: 8px;
+
+      margin-top: 24px;
+    }
+
+
+    #PurelaneHero-{{ section.id }} .pl-hero__mobile-badge {
+      min-height: 82px;
+
+      padding: 10px 6px;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      gap: 6px;
+
+      text-align: center;
+
+      font-size: 8px;
+      font-weight: 700;
+
+      line-height: 1.35;
+
+      letter-spacing: .08em;
+      text-transform: uppercase;
+
+      color: rgba(236,230,247,.8);
+
+      border:
+        1px solid rgba(236,230,247,.15);
+
+      border-radius: 14px;
+
+      background:
+        rgba(236,230,247,.06);
+
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+
+    #PurelaneHero-{{ section.id }} .pl-hero__products {
+      min-height: 440px;
+
+      margin-top: 10px;
+    }
+
+
+    #PurelaneHero-{{ section.id }} .pl-stage {
+      min-height: 430px;
+    }
+
+
+    #PurelaneHero-{{ section.id }} .pl-product-image {
+      width: min(72vw, 330px);
+    }
+
+
+    #PurelaneHero-{{ section.id }}
+    .pl-product-pair
+    .pl-product-image {
+      width: min(50vw, 240px);
+    }
+
+
+    #PurelaneHero-{{ section.id }}
+    .pl-product-trio
+    .pl-product-image:first-child,
+
+    #PurelaneHero-{{ section.id }}
+    .pl-product-trio
+    .pl-product-image:last-child {
+      width: min(30vw, 150px);
+    }
+
+
+    #PurelaneHero-{{ section.id }}
+    .pl-product-trio
+    .pl-product-image:nth-child(2) {
+      width: min(38vw, 190px);
+    }
+
+
+    #PurelaneHero-{{ section.id }} .pl-price-card {
+      left: 4%;
+      bottom: 24px;
+    }
+
+  }
+
+
+  @media screen and (max-width: 600px) {
+
+    #PurelaneHero-{{ section.id }} .pl-hero__inner {
+      width: min(100% - 24px, 1180px);
+
+      padding-top: 105px;
+    }
+
+
+    #PurelaneHero-{{ section.id }} .pl-hero__actions {
+      width: 100%;
+    }
+
+
+    #PurelaneHero-{{ section.id }} .pl-button {
+      flex: 1 1 auto;
+    }
+
+
+    #PurelaneHero-{{ section.id }} .pl-hero__products {
+      min-height: 400px;
+    }
+
+
+    #PurelaneHero-{{ section.id }} .pl-stage {
+      min-height: 385px;
+    }
+
+
+    #PurelaneHero-{{ section.id }} .pl-price-card {
+      min-width: 150px;
+
+      padding: 10px 12px;
+    }
+
+
+    #PurelaneHero-{{ section.id }}
+    .pl-price-card__prices
+    strong {
+      font-size: 21px;
+    }
+
+  }
+
+
+  @media (prefers-reduced-motion: reduce) {
+
+    #PurelaneHero-{{ section.id }} .pl-slide.is-active {
+      animation: none;
+    }
+
+    #PurelaneHero-{{ section.id }} .pl-button,
+    #PurelaneHero-{{ section.id }} .pl-dot {
+      transition: none;
+    }
+
+  }
+</style>
+
+
+<script>
+  (() => {
+    const root = document.querySelector(
+      '#PurelaneHero-{{ section.id }}'
+    );
+
+    if (!root) return;
+
+    const slides = root.querySelectorAll('.pl-slide');
+    const dots = root.querySelectorAll('.pl-dot');
+
+    dots.forEach((dot) => {
+
+      dot.addEventListener('click', () => {
+
+        const target = dot.dataset.target;
+
+        slides.forEach((slide) => {
+
+          slide.classList.toggle(
+            'is-active',
+            slide.dataset.slide === target
+          );
+
+        });
+
+
+        dots.forEach((item) => {
+
+          const active =
+            item.dataset.target === target;
+
+          item.classList.toggle(
+            'is-active',
+            active
+          );
+
+          item.setAttribute(
+            'aria-pressed',
+            active ? 'true' : 'false'
+          );
+
+        });
+
+      });
+
+    });
+
+  })();
+</script>
+
+
+{% schema %}
+{
+  "name": "Purelane hero",
+  "tag": "section",
+  "class": "section",
+
+  "settings": [
+
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Plant-based homecare"
+    },
+
+    {
+      "type": "text",
+      "id": "heading_line_1",
+      "label": "Heading line 1",
+      "default": "Clean"
+    },
+
+    {
+      "type": "text",
+      "id": "heading_line_2",
+      "label": "Heading line 2",
+      "default": "That"
+    },
+
+    {
+      "type": "text",
+      "id": "heading_highlight",
+      "label": "Highlighted heading",
+      "default": "Lasts"
+    },
+
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Homecare that works on the toughest grime, made from plants. Kind to your home, your family and the world outside it."
+    },
+
+
+    {
+      "type": "header",
+      "content": "Buttons"
+    },
+
+    {
+      "type": "text",
+      "id": "primary_label",
+      "label": "Primary button",
+      "default": "Shop now"
+    },
+
+    {
+      "type": "url",
+      "id": "primary_link",
+      "label": "Primary button link"
+    },
+
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Secondary button",
+      "default": "How it works"
+    },
+
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "Secondary button link"
+    },
+
+
+    {
+      "type": "header",
+      "content": "Offer 1"
+    },
+
+    {
+      "type": "product",
+      "id": "product_1",
+      "label": "Product"
+    },
+
+    {
+      "type": "text",
+      "id": "offer_1_label",
+      "label": "Offer label",
+      "default": "Single bottle"
+    },
+
+    {
+      "type": "text",
+      "id": "offer_1_price",
+      "label": "Offer price",
+      "default": "₹200"
+    },
+
+    {
+      "type": "text",
+      "id": "offer_1_compare",
+      "label": "Compare at price",
+      "default": "₹299"
+    },
+
+    {
+      "type": "text",
+      "id": "offer_1_saving",
+      "label": "Saving text",
+      "default": "33% off"
+    },
+
+
+    {
+      "type": "header",
+      "content": "Offer 2"
+    },
+
+    {
+      "type": "product",
+      "id": "product_2a",
+      "label": "Product 1"
+    },
+
+    {
+      "type": "product",
+      "id": "product_2b",
+      "label": "Product 2"
+    },
+
+    {
+      "type": "text",
+      "id": "offer_2_label",
+      "label": "Offer label",
+      "default": "Any 2 products"
+    },
+
+    {
+      "type": "text",
+      "id": "offer_2_price",
+      "label": "Offer price",
+      "default": "₹349"
+    },
+
+    {
+      "type": "text",
+      "id": "offer_2_compare",
+      "label": "Compare at price",
+      "default": "₹598"
+    },
+
+    {
+      "type": "text",
+      "id": "offer_2_saving",
+      "label": "Saving text",
+      "default": "Save ₹249"
+    },
+
+
+    {
+      "type": "header",
+      "content": "Offer 3"
+    },
+
+    {
+      "type": "product",
+      "id": "product_3a",
+      "label": "Product 1"
+    },
+
+    {
+      "type": "product",
+      "id": "product_3b",
+      "label": "Product 2"
+    },
+
+    {
+      "type": "product",
+      "id": "product_3c",
+      "label": "Product 3"
+    },
+
+    {
+      "type": "text",
+      "id": "offer_3_label",
+      "label": "Offer label",
+      "default": "Any 3 products"
+    },
+
+    {
+      "type": "text",
+      "id": "offer_3_price",
+      "label": "Offer price",
+      "default": "₹499"
+    },
+
+    {
+      "type": "text",
+      "id": "offer_3_compare",
+      "label": "Compare at price",
+      "default": "₹897"
+    },
+
+    {
+      "type": "text",
+      "id": "offer_3_saving",
+      "label": "Saving text",
+      "default": "Save ₹398"
+    }
+
+  ],
+
+
+  "blocks": [
+
+    {
+      "type": "badge",
+      "name": "Promise badge",
+
+      "settings": [
+
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+
+          "options": [
+            {
+              "value": "leaf",
+              "label": "Leaf"
+            },
+            {
+              "value": "shield",
+              "label": "Shield"
+            },
+            {
+              "value": "chemical",
+              "label": "No chemicals"
+            }
+          ],
+
+          "default": "leaf"
+        },
+
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Desktop text",
+          "default": "Plant powered"
+        },
+
+        {
+          "type": "text",
+          "id": "mobile_text",
+          "label": "Mobile text",
+          "default": "Plant powered"
+        }
+
+      ]
+    }
+
+  ],
+
+
+  "presets": [
+
+    {
+      "name": "Purelane hero",
+
+      "blocks": [
+
+        {
+          "type": "badge",
+          "settings": {
+            "icon": "leaf",
+            "text": "Plant powered",
+            "mobile_text": "Plant powered"
+          }
+        },
+
+        {
+          "type": "badge",
+          "settings": {
+            "icon": "shield",
+            "text": "Safe for kids & pets",
+            "mobile_text": "Kids & pet safe"
+          }
+        },
+
+        {
+          "type": "badge",
+          "settings": {
+            "icon": "chemical",
+            "text": "Zero harsh chemicals",
+            "mobile_text": "Zero harsh chem"
+          }
+        }
+
+      ]
+
+    }
+
+  ]
+}
+{% endschema %}
