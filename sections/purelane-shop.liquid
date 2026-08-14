@@ -1,0 +1,1007 @@
+{% comment %}
+  PURELANE SHOP
+  Real Shopify collection products with:
+  - sold-out handling
+  - missing-image fallback
+  - long-title handling
+  - real add-to-cart form
+{% endcomment %}
+
+<section
+  id="PurelaneShop-{{ section.id }}"
+  class="pl-shop"
+>
+  <div class="pl-shop__inner">
+
+    <header class="pl-shop__header">
+
+      {% if section.settings.kicker != blank %}
+        <span class="pl-shop__kicker">
+          {{ section.settings.kicker }}
+        </span>
+      {% endif %}
+
+      {% if section.settings.heading != blank %}
+        <h2 class="pl-shop__heading">
+          {{ section.settings.heading }}
+        </h2>
+      {% endif %}
+
+      <div class="pl-shop__rule" aria-hidden="true">
+        <i></i>
+
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z"/>
+          <path d="M12 21C12 14.5 8.5 10 4 8.5 4 15 7.5 20 12 21Z"/>
+        </svg>
+
+        <i></i>
+      </div>
+
+    </header>
+
+
+    {% assign shop_collection = section.settings.collection %}
+
+    {% if shop_collection != blank and shop_collection.products_count > 0 %}
+
+      <div class="pl-shop__grid">
+
+        {% for product in shop_collection.products limit: section.settings.products_to_show %}
+
+          <article class="pl-card">
+
+            <div class="pl-card__media">
+
+              {% if product.available == false %}
+
+                <span class="pl-card__badge pl-card__badge--soldout">
+                  Sold out
+                </span>
+
+              {% elsif forloop.index <= 2 %}
+
+                <span class="pl-card__badge">
+                  Best seller
+                </span>
+
+              {% elsif forloop.index == 3 %}
+
+                <span class="pl-card__badge">
+                  Top rated
+                </span>
+
+              {% else %}
+
+                <span class="pl-card__badge">
+                  Purelane
+                </span>
+
+              {% endif %}
+
+
+              <a
+                href="{{ product.url }}"
+                class="pl-card__image-link"
+              >
+
+                {% if product.featured_image %}
+
+                  {{
+                    product.featured_image
+                    | image_url: width: 700
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: '300,450,600,700',
+                      sizes: '(max-width: 749px) 80vw, (max-width: 989px) 42vw, 260px',
+                      class: 'pl-card__image',
+                      alt: product.featured_image.alt | default: product.title
+                  }}
+
+                {% else %}
+
+                  <div
+                    class="pl-card__no-image"
+                    aria-label="No image available for {{ product.title | escape }}"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <rect x="3" y="4" width="18" height="16" rx="2"/>
+                      <circle cx="8.5" cy="9" r="1.5"/>
+                      <path d="m21 15-5-5-5 6-3-3-5 5"/>
+                    </svg>
+
+                    <span>No image</span>
+                  </div>
+
+                {% endif %}
+
+              </a>
+
+            </div>
+
+
+            <div class="pl-card__content">
+
+              <h3 class="pl-card__title">
+                <a href="{{ product.url }}">
+                  {{ product.title }}
+                </a>
+              </h3>
+
+
+              <div
+                class="pl-card__rating"
+                aria-label="Rated 4.8 out of 5"
+              >
+                <strong>★ 4.8</strong>
+                <span>· {{ section.settings.review_label }}</span>
+              </div>
+
+
+              <div class="pl-card__price">
+
+                <span class="pl-card__current">
+                  {{ product.price | money }}
+                </span>
+
+                {% if product.compare_at_price > product.price %}
+
+                  <s class="pl-card__compare">
+                    {{ product.compare_at_price | money }}
+                  </s>
+
+                  {% assign discount_amount =
+                    product.compare_at_price
+                    | minus: product.price
+                  %}
+
+                  {% assign discount_percent =
+                    discount_amount
+                    | times: 100
+                    | divided_by: product.compare_at_price
+                  %}
+
+                  <span class="pl-card__discount">
+                    {{ discount_percent }}% off
+                  </span>
+
+                {% endif %}
+
+              </div>
+
+
+              {% if product.available %}
+
+                {% form 'product', product, class: 'pl-card__form' %}
+
+                  <input
+                    type="hidden"
+                    name="id"
+                    value="{{ product.selected_or_first_available_variant.id }}"
+                  >
+
+                  <input
+                    type="hidden"
+                    name="quantity"
+                    value="1"
+                  >
+
+                  <button
+                    type="submit"
+                    class="pl-card__button"
+                    aria-label="Add {{ product.title | escape }} to cart"
+                  >
+                    Add to cart
+                  </button>
+
+                {% endform %}
+
+              {% else %}
+
+                <button
+                  type="button"
+                  class="pl-card__button pl-card__button--disabled"
+                  disabled
+                >
+                  Sold out
+                </button>
+
+              {% endif %}
+
+            </div>
+
+          </article>
+
+        {% endfor %}
+
+      </div>
+
+
+      {% if section.settings.show_view_all and section.settings.view_all_text != blank %}
+
+        <div class="pl-shop__footer">
+
+          <a
+            href="{{ shop_collection.url }}"
+            class="pl-shop__view-all"
+          >
+            {{ section.settings.view_all_text }}
+
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h13"/>
+              <path d="m13 6 6 6-6 6"/>
+            </svg>
+
+          </a>
+
+        </div>
+
+      {% endif %}
+
+
+    {% else %}
+
+      <div class="pl-shop__empty">
+        <p>
+          Select a collection in the Theme Editor to display products.
+        </p>
+      </div>
+
+    {% endif %}
+
+  </div>
+</section>
+
+
+<style>
+  #PurelaneShop-{{ section.id }} {
+    --pl-ink: #17102b;
+    --pl-deep: #241a3d;
+    --pl-brand: #4b3a8f;
+    --pl-paper: #ece6f7;
+    --pl-surface: #faf7fd;
+    --pl-accent: #f0a03c;
+    --pl-orange-dark: #c9761d;
+
+    position: relative;
+
+    padding: 72px 0 80px;
+
+    color: var(--pl-ink);
+
+    background:
+      linear-gradient(
+        180deg,
+        #ece6f7 0%,
+        #f5f0fa 52%,
+        #ece6f7 100%
+      );
+  }
+
+
+  #PurelaneShop-{{ section.id }} .pl-shop__inner {
+    width: min(1180px, calc(100% - 36px));
+
+    margin: 0 auto;
+  }
+
+
+  /* HEADER */
+
+  #PurelaneShop-{{ section.id }} .pl-shop__header {
+    margin-bottom: 34px;
+
+    text-align: center;
+  }
+
+
+  #PurelaneShop-{{ section.id }} .pl-shop__kicker {
+    display: block;
+
+    margin-bottom: 12px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    letter-spacing: .22em;
+
+    text-transform: uppercase;
+
+    color: rgba(36,26,61,.54);
+  }
+
+
+  #PurelaneShop-{{ section.id }} .pl-shop__heading {
+    margin: 0;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: clamp(34px, 4.6vw, 54px);
+
+    font-weight: 800;
+
+    line-height: .95;
+
+    letter-spacing: -.03em;
+
+    text-transform: uppercase;
+
+    color: var(--pl-deep);
+  }
+
+
+  #PurelaneShop-{{ section.id }} .pl-shop__rule {
+    width: min(270px, 80%);
+
+    margin: 18px auto 0;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+  }
+
+
+  #PurelaneShop-{{ section.id }} .pl-shop__rule i {
+    height: 1px;
+
+    flex: 1;
+
+    background:
+      linear-gradient(
+        90deg,
+        rgba(75,58,143,.35),
+        transparent
+      );
+  }
+
+
+  #PurelaneShop-{{ section.id }} .pl-shop__rule svg {
+    width: 16px;
+    height: 16px;
+
+    flex: 0 0 auto;
+
+    color: var(--pl-orange-dark);
+  }
+
+
+  /* GRID */
+
+  #PurelaneShop-{{ section.id }} .pl-shop__grid {
+    display: grid;
+
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+
+    gap: 16px;
+  }
+
+
+  /* CARD */
+
+  #PurelaneShop-{{ section.id }} .pl-card {
+    position: relative;
+
+    overflow: hidden;
+
+    border:
+      1px solid rgba(75,58,143,.12);
+
+    border-radius: 26px;
+
+    background:
+      linear-gradient(
+        158deg,
+        rgba(255,255,255,.92),
+        rgba(236,230,247,.82)
+      );
+
+    box-shadow:
+      0 18px 46px rgba(36,26,61,.14),
+      inset 0 1px 0 rgba(255,255,255,.9);
+
+    transition:
+      transform .3s ease,
+      box-shadow .3s ease;
+  }
+
+
+  #PurelaneShop-{{ section.id }} .pl-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+      0 24px 58px rgba(36,26,61,.19),
+      inset 0 1px 0 rgba(255,255,255,.9);
+  }
+
+
+  /* PRODUCT IMAGE */
+
+  #PurelaneShop-{{ section.id }} .pl-card__media {
+    position: relative;
+
+    min-height: 330px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 22px;
+
+    background:
+      radial-gradient(
+        circle at 50% 28%,
+        rgba(255,255,255,.9),
+        rgba(236,230,247,.55) 62%,
+        rgba(75,58,143,.08) 100%
+      );
+
+    border-bottom:
+      1px solid rgba(75,58,143,.1);
+  }
+
+
+  #PurelaneShop-{{ section.id }} .pl-card__image-link {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+
+  #PurelaneShop-{{ section.id }} .pl-card__image {
+    display: block;
+
+    width: 100%;
+    height: 270px;
+
+    object-fit: contain;
+
+    filter:
+      drop-shadow(
+        0 18px 20px rgba(36,26,61,.15)
+      );
+
+    transition:
+      transform .35s ease;
+  }
+
+
+  #PurelaneShop-{{ section.id }} .pl-card:hover .pl-card__image {
+    transform:
+      scale(1.04)
+      translateY(-4px);
+  }
+
+
+  /* BADGES */
+
+  #PurelaneShop-{{ section.id }} .pl-card__badge {
+    position: absolute;
+
+    top: 14px;
+    left: 14px;
+
+    z-index: 3;
+
+    padding: 7px 11px;
+
+    border-radius: 999px;
+
+    font-size: 9px;
+    font-weight: 800;
+
+    letter-spacing: .1em;
+
+    line-height: 1;
+
+    text-transform: uppercase;
+
+    color: #4a6218;
+
+    background:
+      rgba(240,160,60,.9);
+  }
+
+
+  #PurelaneShop-{{ section.id }} .pl-card__badge--soldout {
+    color: var(--pl-surface);
+
+    background: #5d526f;
+  }
+
+
+  /* NO IMAGE */
+
+  #PurelaneShop-{{ section.id }} .pl-card__no-image {
+    width: min(75%, 220px);
+
+    min-height: 230px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+    border:
+      1px dashed rgba(75,58,143,.2);
+
+    border-radius: 20px;
+
+    color:
+      rgba(36,26,61,.42);
+
+    background:
+      rgba(255,255,255,.32);
+  }
+
+
+  #PurelaneShop-{{ section.id }} .pl-card__no-image svg {
+    width: 46px;
+    height: 46px;
+  }
+
+
+  #PurelaneShop-{{ section.id }} .pl-card__no-image span {
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: .12em;
+
+    text-transform: uppercase;
+  }
+
+
+  /* CONTENT */
+
+  #PurelaneShop-{{ section.id }} .pl-card__content {
+    padding: 20px 18px 18px;
+  }
+
+
+  #PurelaneShop-{{ section.id }} .pl-card__title {
+    min-height: 48px;
+
+    margin: 0;
+
+    font-family:
+      Arial,
+      Helvetica,
+      sans-serif;
+
+    font-size: 19px;
+
+    font-weight: 800;
+
+    line-height: 1.08;
+
+    letter-spacing: -.015em;
+  }
+
+
+  #PurelaneShop-{{ section.id }} .pl-card__title a {
+    color: var(--pl-deep);
+
+    text-decoration: none;
+  }
+
+
+  #PurelaneShop-{{ section.id }} .pl-card__title a:hover {
+    text-decoration: underline;
+
+    text-underline-offset: 3px;
+  }
+
+
+  /* RATING */
+
+  #PurelaneShop-{{ section.id }} .pl-card__rating {
+    margin-top: 10px;
+
+    font-size: 12px;
+
+    line-height: 1.35;
+
+    color:
+      rgba(36,26,61,.56);
+  }
+
+
+  #PurelaneShop-{{ section.id }} .pl-card__rating strong {
+    color: #577816;
+  }
+
+
+  /* PRICE */
+
+  #PurelaneShop-{{ section.id }} .pl-card__price {
+    display: flex;
+
+    align-items: baseline;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 13px;
+  }
+
+
+  #PurelaneShop-{{ section.id }} .pl-card__current {
+    font-size: 24px;
+
+    font-weight: 800;
+
+    line-height: 1;
+
+    color: var(--pl-deep);
+  }
+
+
+  #PurelaneShop-{{ section.id }} .pl-card__compare {
+    font-size: 13px;
+
+    color:
+      rgba(36,26,61,.42);
+  }
+
+
+  #PurelaneShop-{{ section.id }} .pl-card__discount {
+    padding: 4px 7px;
+
+    border-radius: 999px;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: .04em;
+
+    color: #4a6218;
+
+    background:
+      rgba(122,156,30,.12);
+  }
+
+
+  /* ADD TO CART */
+
+  #PurelaneShop-{{ section.id }} .pl-card__form {
+    margin-top: 16px;
+  }
+
+
+  #PurelaneShop-{{ section.id }} .pl-card__button {
+    width: 100%;
+
+    min-height: 42px;
+
+    border:
+      1px solid rgba(75,58,143,.18);
+
+    border-radius: 999px;
+
+    color: var(--pl-deep);
+
+    background:
+      rgba(255,255,255,.4);
+
+    font-size: 10.5px;
+
+    font-weight: 800;
+
+    letter-spacing: .12em;
+
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+      background .25s ease,
+      color .25s ease,
+      transform .25s ease;
+  }
+
+
+  #PurelaneShop-{{ section.id }} .pl-card__button:hover:not(:disabled) {
+    color: var(--pl-surface);
+
+    background: var(--pl-brand);
+
+    transform: translateY(-1px);
+  }
+
+
+  #PurelaneShop-{{ section.id }} .pl-card__button--disabled {
+    cursor: not-allowed;
+
+    opacity: .55;
+  }
+
+
+  /* VIEW ALL */
+
+  #PurelaneShop-{{ section.id }} .pl-shop__footer {
+    display: flex;
+
+    justify-content: center;
+
+    margin-top: 30px;
+  }
+
+
+  #PurelaneShop-{{ section.id }} .pl-shop__view-all {
+    min-height: 44px;
+
+    padding: 0 20px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    border:
+      1px solid rgba(75,58,143,.18);
+
+    border-radius: 999px;
+
+    color: var(--pl-deep);
+
+    background:
+      rgba(255,255,255,.42);
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: .12em;
+
+    text-transform: uppercase;
+
+    text-decoration: none;
+  }
+
+
+  #PurelaneShop-{{ section.id }} .pl-shop__view-all svg {
+    width: 15px;
+    height: 15px;
+  }
+
+
+  /* EMPTY STATE */
+
+  #PurelaneShop-{{ section.id }} .pl-shop__empty {
+    padding: 55px 25px;
+
+    text-align: center;
+
+    border:
+      1px dashed rgba(75,58,143,.2);
+
+    border-radius: 24px;
+
+    color:
+      rgba(36,26,61,.55);
+  }
+
+
+  /* TABLET */
+
+  @media screen and (max-width: 989px) {
+
+    #PurelaneShop-{{ section.id }} .pl-shop__grid {
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    }
+
+  }
+
+
+  /* MOBILE */
+
+  @media screen and (max-width: 749px) {
+
+    #PurelaneShop-{{ section.id }} {
+      padding: 55px 0 60px;
+    }
+
+
+    #PurelaneShop-{{ section.id }} .pl-shop__inner {
+      width: min(100% - 24px, 1180px);
+    }
+
+
+    #PurelaneShop-{{ section.id }} .pl-shop__header {
+      margin-bottom: 24px;
+    }
+
+
+    #PurelaneShop-{{ section.id }} .pl-shop__grid {
+      grid-template-columns: 1fr;
+
+      gap: 14px;
+    }
+
+
+    #PurelaneShop-{{ section.id }} .pl-card {
+      display: grid;
+
+      grid-template-columns:
+        42% 58%;
+    }
+
+
+    #PurelaneShop-{{ section.id }} .pl-card__media {
+      min-height: 300px;
+
+      border-bottom: 0;
+
+      border-right:
+        1px solid rgba(75,58,143,.1);
+    }
+
+
+    #PurelaneShop-{{ section.id }} .pl-card__image {
+      height: 240px;
+    }
+
+
+    #PurelaneShop-{{ section.id }} .pl-card__content {
+      display: flex;
+
+      flex-direction: column;
+      justify-content: center;
+
+      padding: 18px 16px;
+    }
+
+
+    #PurelaneShop-{{ section.id }} .pl-card__title {
+      min-height: auto;
+
+      font-size: 18px;
+    }
+
+  }
+
+
+  @media screen and (max-width: 480px) {
+
+    #PurelaneShop-{{ section.id }} .pl-card {
+      grid-template-columns: 1fr;
+    }
+
+
+    #PurelaneShop-{{ section.id }} .pl-card__media {
+      min-height: 280px;
+
+      border-right: 0;
+
+      border-bottom:
+        1px solid rgba(75,58,143,.1);
+    }
+
+
+    #PurelaneShop-{{ section.id }} .pl-card__content {
+      display: block;
+    }
+
+  }
+
+
+  @media (prefers-reduced-motion: reduce) {
+
+    #PurelaneShop-{{ section.id }} .pl-card,
+    #PurelaneShop-{{ section.id }} .pl-card__image,
+    #PurelaneShop-{{ section.id }} .pl-card__button {
+      transition: none;
+    }
+
+  }
+</style>
+
+
+{% schema %}
+{
+  "name": "Purelane shop",
+  "tag": "section",
+  "class": "section",
+
+  "settings": [
+
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Bestsellers"
+    },
+
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Loved by 30,000 homes"
+    },
+
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Product collection"
+    },
+
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+
+      "min": 4,
+      "max": 12,
+      "step": 1,
+
+      "default": 8
+    },
+
+    {
+      "type": "text",
+      "id": "review_label",
+      "label": "Review label",
+      "default": "237 reviews"
+    },
+
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show view all button",
+      "default": true
+    },
+
+    {
+      "type": "text",
+      "id": "view_all_text",
+      "label": "View all button text",
+      "default": "View all products"
+    }
+
+  ],
+
+  "presets": [
+    {
+      "name": "Purelane shop"
+    }
+  ]
+}
+{% endschema %}
