@@ -1,0 +1,1148 @@
+{% comment %}
+  PURELANE COMBOS
+  Merchant-editable combo cards using real Shopify products.
+{% endcomment %}
+
+<section
+  id="PurelaneCombos-{{ section.id }}"
+  class="pl-combos"
+>
+  <div class="pl-combos__inner">
+
+    <header class="pl-combos__header">
+
+      {% if section.settings.kicker != blank %}
+        <span class="pl-combos__kicker">
+          {{ section.settings.kicker }}
+        </span>
+      {% endif %}
+
+      {% if section.settings.heading != blank %}
+        <h2 class="pl-combos__heading">
+          {{ section.settings.heading }}
+        </h2>
+      {% endif %}
+
+      <div class="pl-combos__rule" aria-hidden="true">
+        <i></i>
+
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 21c0-6.5 3.5-11 8-12.5C20 15.5 16 20 12 21Z"/>
+          <path d="M12 21C12 14.5 8.5 10 4 8.5 4 15.5 7.5 20 12 21Z"/>
+        </svg>
+
+        <i></i>
+      </div>
+
+      {% if section.settings.description != blank %}
+        <p class="pl-combos__intro">
+          {{ section.settings.description }}
+        </p>
+      {% endif %}
+
+    </header>
+
+
+    <div class="pl-combos__rail">
+
+      {% for block in section.blocks %}
+
+        {% assign combo_product_1 = block.settings.product_1 %}
+        {% assign combo_product_2 = block.settings.product_2 %}
+        {% assign combo_product_3 = block.settings.product_3 %}
+
+
+        <article
+          class="pl-combo{% if block.settings.featured %} pl-combo--featured{% endif %}"
+          {{ block.shopify_attributes }}
+        >
+
+          <div class="pl-combo__visual">
+
+            {% if block.settings.badge_text != blank %}
+              <span class="pl-combo__badge">
+                {{ block.settings.badge_text }}
+              </span>
+            {% endif %}
+
+            {% if block.settings.saving_text != blank %}
+              <span class="pl-combo__saving">
+                {{ block.settings.saving_text }}
+              </span>
+            {% endif %}
+
+
+            <div class="pl-combo__products">
+
+              {% if combo_product_1 != blank %}
+
+                <div class="pl-combo__product">
+                  {% if combo_product_1.featured_image %}
+
+                    {{
+                      combo_product_1.featured_image
+                      | image_url: width: 420
+                      | image_tag:
+                        loading: 'lazy',
+                        widths: '220,320,420',
+                        sizes: '(max-width: 749px) 28vw, 180px',
+                        alt: combo_product_1.featured_image.alt
+                          | default: combo_product_1.title
+                    }}
+
+                  {% else %}
+
+                    <div class="pl-combo__no-image">
+                      <span>No image</span>
+                    </div>
+
+                  {% endif %}
+                </div>
+
+              {% endif %}
+
+
+              {% if combo_product_2 != blank %}
+
+                <span class="pl-combo__plus" aria-hidden="true">
+                  +
+                </span>
+
+                <div class="pl-combo__product">
+                  {% if combo_product_2.featured_image %}
+
+                    {{
+                      combo_product_2.featured_image
+                      | image_url: width: 420
+                      | image_tag:
+                        loading: 'lazy',
+                        widths: '220,320,420',
+                        sizes: '(max-width: 749px) 28vw, 180px',
+                        alt: combo_product_2.featured_image.alt
+                          | default: combo_product_2.title
+                    }}
+
+                  {% else %}
+
+                    <div class="pl-combo__no-image">
+                      <span>No image</span>
+                    </div>
+
+                  {% endif %}
+                </div>
+
+              {% endif %}
+
+
+              {% if combo_product_3 != blank %}
+
+                <span class="pl-combo__plus" aria-hidden="true">
+                  +
+                </span>
+
+                <div class="pl-combo__product">
+                  {% if combo_product_3.featured_image %}
+
+                    {{
+                      combo_product_3.featured_image
+                      | image_url: width: 420
+                      | image_tag:
+                        loading: 'lazy',
+                        widths: '220,320,420',
+                        sizes: '(max-width: 749px) 28vw, 180px',
+                        alt: combo_product_3.featured_image.alt
+                          | default: combo_product_3.title
+                    }}
+
+                  {% else %}
+
+                    <div class="pl-combo__no-image">
+                      <span>No image</span>
+                    </div>
+
+                  {% endif %}
+                </div>
+
+              {% endif %}
+
+            </div>
+
+          </div>
+
+
+          <div class="pl-combo__body">
+
+            {% if block.settings.title != blank %}
+              <h3 class="pl-combo__title">
+                {{ block.settings.title }}
+              </h3>
+            {% endif %}
+
+
+            {% assign product_count = 0 %}
+
+            {% if combo_product_1 != blank %}
+              {% assign product_count = product_count | plus: 1 %}
+            {% endif %}
+
+            {% if combo_product_2 != blank %}
+              {% assign product_count = product_count | plus: 1 %}
+            {% endif %}
+
+            {% if combo_product_3 != blank %}
+              {% assign product_count = product_count | plus: 1 %}
+            {% endif %}
+
+
+            <span class="pl-combo__count">
+              {{ product_count }} products
+            </span>
+
+
+            {% if block.settings.description != blank %}
+              <p class="pl-combo__description">
+                {{ block.settings.description }}
+              </p>
+            {% endif %}
+
+
+            <div class="pl-combo__price">
+
+              {% if block.settings.price != blank %}
+                <strong>
+                  {{ block.settings.price }}
+                </strong>
+              {% endif %}
+
+              {% if block.settings.compare_price != blank %}
+                <s>
+                  {{ block.settings.compare_price }}
+                </s>
+              {% endif %}
+
+              {% if block.settings.saving_amount != blank %}
+                <em>
+                  {{ block.settings.saving_amount }}
+                </em>
+              {% endif %}
+
+            </div>
+
+
+            {% if block.settings.note != blank %}
+              <p class="pl-combo__note">
+                {{ block.settings.note }}
+              </p>
+            {% endif %}
+
+
+            {% if block.settings.button_label != blank %}
+
+              <a
+                href="{{ block.settings.button_link }}"
+                class="pl-combo__button{% if block.settings.featured %} pl-combo__button--primary{% endif %}"
+              >
+                {{ block.settings.button_label }}
+
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h13"/>
+                  <path d="m13 6 6 6-6 6"/>
+                </svg>
+              </a>
+
+            {% endif %}
+
+          </div>
+
+        </article>
+
+      {% endfor %}
+
+    </div>
+
+
+    <p class="pl-combos__swipe" aria-hidden="true">
+      Swipe for more combos
+
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M5 12h13"/>
+        <path d="m13 6 6 6-6 6"/>
+      </svg>
+    </p>
+
+  </div>
+</section>
+
+
+<style>
+  #PurelaneCombos-{{ section.id }} {
+    --pl-deep: #241a3d;
+    --pl-paper: #ece6f7;
+    --pl-surface: #faf7fd;
+    --pl-accent: #f0a03c;
+
+    position: relative;
+
+    overflow: hidden;
+
+    padding: 76px 0 82px;
+
+    color: var(--pl-paper);
+
+    background:
+      linear-gradient(
+        160deg,
+        #0b8076 0%,
+        #075f5a 35%,
+        #241a3d 100%
+      );
+  }
+
+
+  #PurelaneCombos-{{ section.id }}::before {
+    content: "";
+
+    position: absolute;
+
+    width: 520px;
+    height: 520px;
+
+    right: -180px;
+    top: 0;
+
+    border-radius: 50%;
+
+    background:
+      rgba(75,58,143,.22);
+
+    filter: blur(60px);
+
+    pointer-events: none;
+  }
+
+
+  #PurelaneCombos-{{ section.id }} .pl-combos__inner {
+    position: relative;
+    z-index: 1;
+
+    width: min(1180px, calc(100% - 36px));
+
+    margin: 0 auto;
+  }
+
+
+  /* HEADER */
+
+  #PurelaneCombos-{{ section.id }} .pl-combos__header {
+    max-width: 720px;
+
+    margin: 0 auto 34px;
+
+    text-align: center;
+  }
+
+
+  #PurelaneCombos-{{ section.id }} .pl-combos__kicker {
+    display: block;
+
+    margin-bottom: 12px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: .22em;
+
+    text-transform: uppercase;
+
+    color:
+      rgba(236,230,247,.56);
+  }
+
+
+  #PurelaneCombos-{{ section.id }} .pl-combos__heading {
+    margin: 0;
+
+    font-family:
+      Arial,
+      Helvetica,
+      sans-serif;
+
+    font-size:
+      clamp(34px, 4.6vw, 54px);
+
+    font-weight: 800;
+
+    line-height: .95;
+
+    letter-spacing: -.03em;
+
+    text-transform: uppercase;
+
+    color:
+      var(--pl-surface);
+  }
+
+
+  #PurelaneCombos-{{ section.id }} .pl-combos__rule {
+    width: min(270px, 80%);
+
+    margin: 18px auto 0;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+  }
+
+
+  #PurelaneCombos-{{ section.id }} .pl-combos__rule i {
+    height: 1px;
+
+    flex: 1;
+
+    background:
+      linear-gradient(
+        90deg,
+        rgba(236,230,247,.4),
+        transparent
+      );
+  }
+
+
+  #PurelaneCombos-{{ section.id }} .pl-combos__rule svg {
+    width: 16px;
+    height: 16px;
+
+    flex: 0 0 auto;
+
+    color: var(--pl-accent);
+  }
+
+
+  #PurelaneCombos-{{ section.id }} .pl-combos__intro {
+    max-width: 58ch;
+
+    margin: 15px auto 0;
+
+    font-size: 15px;
+
+    line-height: 1.65;
+
+    color:
+      rgba(236,230,247,.7);
+  }
+
+
+  /* DESKTOP RAIL */
+
+  #PurelaneCombos-{{ section.id }} .pl-combos__rail {
+    display: grid;
+
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+
+    gap: 18px;
+  }
+
+
+  /* CARD */
+
+  #PurelaneCombos-{{ section.id }} .pl-combo {
+    overflow: hidden;
+
+    border:
+      1px solid rgba(236,230,247,.16);
+
+    border-radius: 26px;
+
+    background:
+      linear-gradient(
+        158deg,
+        rgba(236,230,247,.11),
+        rgba(0,48,46,.18)
+      );
+
+    box-shadow:
+      0 22px 55px rgba(0,0,0,.25),
+      inset 0 1px 0 rgba(255,255,255,.14);
+
+    backdrop-filter:
+      blur(18px);
+
+    -webkit-backdrop-filter:
+      blur(18px);
+  }
+
+
+  #PurelaneCombos-{{ section.id }} .pl-combo--featured {
+    border-color:
+      rgba(240,160,60,.32);
+  }
+
+
+  /* VISUAL */
+
+  #PurelaneCombos-{{ section.id }} .pl-combo__visual {
+    position: relative;
+
+    min-height: 270px;
+
+    padding:
+      30px 18px 24px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background:
+      radial-gradient(
+        circle at 50% 50%,
+        rgba(236,230,247,.11),
+        transparent 68%
+      );
+  }
+
+
+  #PurelaneCombos-{{ section.id }} .pl-combo__badge {
+    position: absolute;
+
+    left: 16px;
+    top: 16px;
+
+    padding: 7px 10px;
+
+    border-radius: 999px;
+
+    color: #4a6218;
+
+    background:
+      rgba(240,160,60,.92);
+
+    font-size: 9px;
+    font-weight: 800;
+
+    letter-spacing: .1em;
+
+    line-height: 1;
+
+    text-transform: uppercase;
+  }
+
+
+  #PurelaneCombos-{{ section.id }} .pl-combo__saving {
+    position: absolute;
+
+    right: 16px;
+    top: 16px;
+
+    padding: 7px 10px;
+
+    border:
+      1px solid rgba(236,230,247,.14);
+
+    border-radius: 999px;
+
+    background:
+      rgba(236,230,247,.07);
+
+    color:
+      rgba(236,230,247,.8);
+
+    font-size: 9px;
+    font-weight: 800;
+
+    letter-spacing: .08em;
+
+    text-transform: uppercase;
+
+    line-height: 1;
+  }
+
+
+  #PurelaneCombos-{{ section.id }} .pl-combo__products {
+    width: 100%;
+
+    min-height: 190px;
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: center;
+
+    gap: 3px;
+  }
+
+
+  #PurelaneCombos-{{ section.id }} .pl-combo__product {
+    width: 31%;
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: center;
+  }
+
+
+  #PurelaneCombos-{{ section.id }} .pl-combo__product img {
+    display: block;
+
+    width: 100%;
+    height: 190px;
+
+    object-fit: contain;
+
+    filter:
+      drop-shadow(
+        0 18px 20px rgba(0,0,0,.32)
+      );
+  }
+
+
+  #PurelaneCombos-{{ section.id }} .pl-combo__plus {
+    display: grid;
+
+    place-items: center;
+
+    width: 24px;
+    height: 24px;
+
+    flex: 0 0 auto;
+
+    margin-bottom: 72px;
+
+    border:
+      1px solid rgba(236,230,247,.14);
+
+    border-radius: 50%;
+
+    color: var(--pl-accent);
+
+    background:
+      rgba(236,230,247,.06);
+
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+
+  #PurelaneCombos-{{ section.id }} .pl-combo__no-image {
+    width: 100%;
+
+    height: 155px;
+
+    display: grid;
+
+    place-items: center;
+
+    border:
+      1px dashed rgba(236,230,247,.2);
+
+    border-radius: 14px;
+
+    color:
+      rgba(236,230,247,.5);
+
+    font-size: 9px;
+
+    text-transform: uppercase;
+
+    letter-spacing: .08em;
+  }
+
+
+  /* BODY */
+
+  #PurelaneCombos-{{ section.id }} .pl-combo__body {
+    padding: 24px 22px 22px;
+
+    border-top:
+      1px solid rgba(236,230,247,.12);
+  }
+
+
+  #PurelaneCombos-{{ section.id }} .pl-combo__title {
+    margin: 0;
+
+    color: var(--pl-surface);
+
+    font-family:
+      Arial,
+      Helvetica,
+      sans-serif;
+
+    font-size: 24px;
+
+    font-weight: 800;
+
+    line-height: 1;
+
+    letter-spacing: -.025em;
+  }
+
+
+  #PurelaneCombos-{{ section.id }} .pl-combo__count {
+    display: block;
+
+    margin-top: 7px;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: .12em;
+
+    text-transform: uppercase;
+
+    color:
+      rgba(236,230,247,.48);
+  }
+
+
+  #PurelaneCombos-{{ section.id }} .pl-combo__description {
+    margin: 12px 0 0;
+
+    color:
+      rgba(236,230,247,.68);
+
+    font-size: 13px;
+
+    line-height: 1.62;
+  }
+
+
+  #PurelaneCombos-{{ section.id }} .pl-combo__price {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: baseline;
+
+    gap: 8px;
+
+    margin-top: 18px;
+  }
+
+
+  #PurelaneCombos-{{ section.id }} .pl-combo__price strong {
+    color: var(--pl-surface);
+
+    font-size: 27px;
+
+    line-height: 1;
+  }
+
+
+  #PurelaneCombos-{{ section.id }} .pl-combo__price s {
+    color:
+      rgba(236,230,247,.42);
+
+    font-size: 13px;
+  }
+
+
+  #PurelaneCombos-{{ section.id }} .pl-combo__price em {
+    color: var(--pl-accent);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    font-style: normal;
+
+    letter-spacing: .06em;
+
+    text-transform: uppercase;
+  }
+
+
+  #PurelaneCombos-{{ section.id }} .pl-combo__note {
+    margin: 7px 0 0;
+
+    color:
+      rgba(236,230,247,.48);
+
+    font-size: 11px;
+  }
+
+
+  /* BUTTON */
+
+  #PurelaneCombos-{{ section.id }} .pl-combo__button {
+    min-height: 42px;
+
+    margin-top: 18px;
+
+    padding: 0 17px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    border:
+      1px solid rgba(236,230,247,.24);
+
+    border-radius: 999px;
+
+    color: var(--pl-surface);
+
+    background:
+      rgba(236,230,247,.07);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: .12em;
+
+    text-transform: uppercase;
+
+    text-decoration: none;
+  }
+
+
+  #PurelaneCombos-{{ section.id }} .pl-combo__button svg {
+    width: 14px;
+    height: 14px;
+  }
+
+
+  #PurelaneCombos-{{ section.id }} .pl-combo__button--primary {
+    color: #08211a;
+
+    border-color: transparent;
+
+    background:
+      linear-gradient(
+        135deg,
+        #c9761d,
+        #5d8d1c
+      );
+  }
+
+
+  #PurelaneCombos-{{ section.id }} .pl-combos__swipe {
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    margin: 17px 0 0;
+
+    color:
+      rgba(236,230,247,.48);
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: .08em;
+
+    text-transform: uppercase;
+  }
+
+
+  #PurelaneCombos-{{ section.id }} .pl-combos__swipe svg {
+    width: 14px;
+    height: 14px;
+  }
+
+
+  /* TABLET */
+
+  @media screen and (max-width: 989px) {
+
+    #PurelaneCombos-{{ section.id }} .pl-combos__rail {
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    }
+
+  }
+
+
+  /* MOBILE */
+
+  @media screen and (max-width: 749px) {
+
+    #PurelaneCombos-{{ section.id }} {
+      padding: 60px 0 68px;
+    }
+
+
+    #PurelaneCombos-{{ section.id }} .pl-combos__inner {
+      width: calc(100% - 24px);
+    }
+
+
+    #PurelaneCombos-{{ section.id }} .pl-combos__rail {
+      display: flex;
+
+      overflow-x: auto;
+
+      gap: 14px;
+
+      padding-bottom: 8px;
+
+      scroll-snap-type: x mandatory;
+
+      scrollbar-width: none;
+    }
+
+
+    #PurelaneCombos-{{ section.id }} .pl-combos__rail::-webkit-scrollbar {
+      display: none;
+    }
+
+
+    #PurelaneCombos-{{ section.id }} .pl-combo {
+      flex: 0 0 min(88vw, 390px);
+
+      scroll-snap-align: start;
+    }
+
+
+    #PurelaneCombos-{{ section.id }} .pl-combos__swipe {
+      display: flex;
+    }
+
+  }
+
+
+  @media screen and (max-width: 480px) {
+
+    #PurelaneCombos-{{ section.id }} .pl-combo__visual {
+      min-height: 240px;
+    }
+
+
+    #PurelaneCombos-{{ section.id }} .pl-combo__product img {
+      height: 160px;
+    }
+
+
+    #PurelaneCombos-{{ section.id }} .pl-combo__plus {
+      margin-bottom: 58px;
+    }
+
+  }
+</style>
+
+
+{% schema %}
+{
+  "name": "Purelane combos",
+  "tag": "section",
+  "class": "section",
+
+  "settings": [
+
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Pre-built to save you money"
+    },
+
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Best selling combos"
+    },
+
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Swipe through the boxes people order most. Each one is already priced below buying the same products on their own."
+    }
+
+  ],
+
+  "blocks": [
+
+    {
+      "type": "combo",
+      "name": "Combo",
+
+      "settings": [
+
+        {
+          "type": "checkbox",
+          "id": "featured",
+          "label": "Featured combo",
+          "default": false
+        },
+
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Badge",
+          "default": "Most popular"
+        },
+
+        {
+          "type": "text",
+          "id": "saving_text",
+          "label": "Saving label",
+          "default": "You save ₹398"
+        },
+
+        {
+          "type": "product",
+          "id": "product_1",
+          "label": "Product 1"
+        },
+
+        {
+          "type": "product",
+          "id": "product_2",
+          "label": "Product 2"
+        },
+
+        {
+          "type": "product",
+          "id": "product_3",
+          "label": "Product 3"
+        },
+
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Kitchen essentials"
+        },
+
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Includes three everyday Purelane essentials for a sparkling kitchen."
+        },
+
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Bundle price",
+          "default": "₹499"
+        },
+
+        {
+          "type": "text",
+          "id": "compare_price",
+          "label": "Compare price",
+          "default": "₹897"
+        },
+
+        {
+          "type": "text",
+          "id": "saving_amount",
+          "label": "Saving amount",
+          "default": "Save ₹398"
+        },
+
+        {
+          "type": "text",
+          "id": "note",
+          "label": "Small note",
+          "default": "Inclusive of all taxes · COD available"
+        },
+
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Shop bundle"
+        },
+
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        }
+
+      ]
+    }
+
+  ],
+
+  "presets": [
+    {
+      "name": "Purelane combos",
+
+      "blocks": [
+
+        {
+          "type": "combo",
+
+          "settings": {
+            "badge_text": "Most popular",
+            "saving_text": "You save ₹398",
+            "title": "Kitchen essentials",
+            "price": "₹499",
+            "compare_price": "₹897",
+            "saving_amount": "Save ₹398"
+          }
+        },
+
+        {
+          "type": "combo",
+
+          "settings": {
+            "badge_text": "Best value",
+            "saving_text": "Biggest saving",
+            "title": "Complete home bundle",
+            "price": "₹799",
+            "compare_price": "₹1,495",
+            "saving_amount": "Save ₹696",
+            "featured": true
+          }
+        },
+
+        {
+          "type": "combo",
+
+          "settings": {
+            "badge_text": "Top choice",
+            "saving_text": "You save ₹249",
+            "title": "Hard water solution kit",
+            "price": "₹349",
+            "compare_price": "₹598",
+            "saving_amount": "Save ₹249"
+          }
+        }
+
+      ]
+    }
+  ]
+}
+{% endschema %}
